@@ -104,7 +104,7 @@ dotnet test tests/DrUalcman.SampleDatabase.LocalSite.Tests
 ```
 
 Each push to the main branch that changes `site/` publishes that folder, with its Markdown, in Azure Static Web Apps (`.github/workflows/publish.yml`).
-The repository needs the secret `AZURE_STATIC_WEB_APPS_API_TOKEN`, the deployment token of the Static Web App.
+The repository needs the secret `AZURE_STATIC_WEB_APPS_API_TOKEN_THANKFUL_SMOKE_02E59C210`, the deployment token of the Static Web App.
 
 ## Build it
 
