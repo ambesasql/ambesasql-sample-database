@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AmbesaSql" Version="1.0.0" />
+    <PackageReference Include="AmbesaSql.Disk" Version="1.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="ReferenceData\*.csv" LogicalName="ReferenceData.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="ReferenceData\*.txt" LogicalName="ReferenceData.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+
+</Project>

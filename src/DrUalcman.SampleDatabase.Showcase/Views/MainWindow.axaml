@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+        xmlns:statements="using:DrUalcman.SampleDatabase.Showcase.Statements"
+        xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+        x:Class="DrUalcman.SampleDatabase.Showcase.Views.MainWindow"
+        x:DataType="viewModels:MainWindowViewModel"
+        Width="1180" Height="780" MinWidth="820" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Icon="avares://DrUalcman.SampleDatabase.Showcase/Assets/Showcase.ico"
+        Title="{Binding WindowTitle}">
+    <Window.DataTemplates>
+        <DataTemplate DataType="viewModels:StartViewModel">
+            <views:StartView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:ThisCopyPageViewModel">
+            <views:ThisCopyPageView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:LiveActivityPageViewModel">
+            <views:LiveActivityPageView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:SalesReadsPageViewModel">
+            <views:SalesReadsPageView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:JobsPageViewModel">
+            <views:JobsPageView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:EventsPageViewModel">
+            <views:EventsPageView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:RowExpiryPageViewModel">
+            <views:RowExpiryPageView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:EncryptedTablesPageViewModel">
+            <views:EncryptedTablesPageView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:HeadquartersPageViewModel">
+            <views:HeadquartersPageView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:CopyPageViewModel">
+            <views:CopyPageView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:LicenseBarViewModel">
+            <views:LicenseBarView />
+        </DataTemplate>
+    </Window.DataTemplates>
+    <DockPanel>
+        <ContentControl DockPanel.Dock="Bottom" Content="{Binding LicenseBar}" />
+        <Border DockPanel.Dock="Right" Width="400" BorderBrush="#CBD5E1" BorderThickness="1,0,0,0" IsVisible="{Binding HasEngine}">
+            <DockPanel Margin="12">
+                <TextBlock DockPanel.Dock="Top" Classes="sectionTitle" Text="What ran, newest first" Margin="0,0,0,4" />
+                <TextBlock DockPanel.Dock="Top" Classes="explanation" Margin="0,0,0,8"
+                           Text="Every statement this program runs, as it ran, with what the engine answered." />
+                <ScrollViewer>
+                    <ItemsControl ItemsSource="{Binding StatementsThatRan}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="statements:StatementOutcome">
+                                <views:StatementOutcomeView />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+        <Border DockPanel.Dock="Left" Width="190" BorderBrush="#CBD5E1" BorderThickness="0,0,1,0" IsVisible="{Binding HasEngine}">
+            <ListBox ItemsSource="{Binding Pages}" SelectedItem="{Binding SelectedPage}" Margin="0,12" Background="Transparent">
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="viewModels:ShowcasePageEntry">
+                        <TextBlock Text="{Binding Title}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+        <ContentControl Content="{Binding CurrentPage}" Margin="20" />
+    </DockPanel>
+</Window>

@@ -1,0 +1,31 @@
+Code;Name;VatPercent;CallingCode;StreetPattern;PostalCodePattern
+ES;Spain;21;+34;Calle de {0};#####
+PT;Portugal;23;+351;Rua {0};####-###
+FR;France;20;+33;Rue {0};#####
+IT;Italy;22;+39;Via {0};#####
+DE;Germany;19;+49;{0}straße;#####
+NL;Netherlands;21;+31;{0}straat;#### ??
+BE;Belgium;21;+32;Rue {0};####
+LU;Luxembourg;17;+352;Rue {0};L-####
+AT;Austria;20;+43;{0}gasse;####
+CH;Switzerland;8.1;+41;{0}strasse;####
+GB;United Kingdom;20;+44;{0} Street;??# #??
+IE;Ireland;23;+353;{0} Street;?## ?#?#
+DK;Denmark;25;+45;{0}vej;####
+SE;Sweden;25;+46;{0}gatan;### ##
+NO;Norway;25;+47;{0} gate;####
+FI;Finland;25.5;+358;{0}inkatu;#####
+PL;Poland;23;+48;ulica {0};##-###
+CZ;Czechia;21;+420;{0}ova;### ##
+SK;Slovakia;23;+421;{0}ova;### ##
+HU;Hungary;27;+36;{0} utca;####
+RO;Romania;21;+40;Strada {0};######
+BG;Bulgaria;20;+359;ulitsa {0};####
+GR;Greece;24;+30;Odos {0};### ##
+HR;Croatia;25;+385;Ulica {0};#####
+SI;Slovenia;22;+386;{0} ulica;####
+EE;Estonia;24;+372;{0} tänav;#####
+LV;Latvia;21;+371;{0} iela;LV-####
+LT;Lithuania;21;+370;{0} gatvė;LT-#####
+MT;Malta;18;+356;Triq {0};??? ####
+CY;Cyprus;19;+357;Odos {0};####

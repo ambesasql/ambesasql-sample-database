@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#01898d"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="20" width="610" height="580" rx="10" fill="#f3f6fc" stroke="#133687" stroke-width="2"/>
+  <text x="40" y="50" font-size="18" font-weight="700" fill="#133687">Store</text>
+
+  <g>
+    <rect x="40" y="70" width="280" height="120" rx="6" fill="#fff" stroke="#9fb0d6"/>
+    <text x="55" y="92" font-weight="700" fill="#133687">People, clubs and places</text>
+    <text x="55" y="114">Customers · Clubs · Addresses</text>
+    <text x="55" y="134">Cities · Countries · Shops</text>
+    <text x="55" y="154">Accounts (PASSWORD)</text>
+    <text x="55" y="174">Departments · Employees</text>
+  </g>
+  <g>
+    <rect x="335" y="70" width="280" height="120" rx="6" fill="#fff" stroke="#9fb0d6"/>
+    <text x="350" y="92" font-weight="700" fill="#133687">The catalogue</text>
+    <text x="350" y="114">Categories (WITH RECURSIVE)</text>
+    <text x="350" y="134">Products · ProductVariants</text>
+    <text x="350" y="154">ProductPhotos (BLOB) · Reviews</text>
+    <text x="350" y="174">PriceHistory · Promotions</text>
+  </g>
+  <g>
+    <rect x="40" y="205" width="280" height="140" rx="6" fill="#fff" stroke="#9fb0d6"/>
+    <text x="55" y="227" font-weight="700" fill="#133687">Shops and sales</text>
+    <text x="55" y="249">Orders → OrderLines (owned)</text>
+    <text x="55" y="269">Carts → CartLines · Invoices</text>
+    <text x="55" y="289">OrderReturns · Surveys · DeliveryZones</text>
+    <text x="55" y="309">BackInStockAlerts</text>
+    <text x="55" y="329" fill="#5b6475">MonthlyClosings (Remanso)</text>
+  </g>
+  <g>
+    <rect x="335" y="205" width="280" height="140" rx="6" fill="#fff" stroke="#9fb0d6"/>
+    <text x="350" y="227" font-weight="700" fill="#133687">Tournaments</text>
+    <text x="350" y="249">Tournaments · Venues</text>
+    <text x="350" y="269">WeightCategories</text>
+    <text x="350" y="289">TournamentReservations</text>
+    <text x="350" y="309">TournamentEntries · Bouts</text>
+    <text x="350" y="329">Referees · Sponsorships</text>
+  </g>
+  <g>
+    <rect x="40" y="360" width="280" height="100" rx="6" fill="#fff" stroke="#9fb0d6"/>
+    <text x="55" y="382" font-weight="700" fill="#133687">Customer service</text>
+    <text x="55" y="404">SupportTickets → TicketMessages</text>
+    <text x="55" y="424">AuditLog</text>
+  </g>
+  <g>
+    <rect x="335" y="360" width="280" height="100" rx="6" fill="#fff" stroke="#9fb0d6"/>
+    <text x="350" y="382" font-weight="700" fill="#133687">The system</text>
+    <text x="350" y="404">WebSessions · AccessLog · Settings</text>
+    <text x="350" y="424" fill="#5b6475">AccessLogArchive (Marea, TTL ... TO)</text>
+  </g>
+  <g>
+    <rect x="40" y="475" width="575" height="105" rx="6" fill="#fff" stroke="#9fb0d6" stroke-dasharray="5 4"/>
+    <text x="55" y="497" font-weight="700" fill="#133687">Encrypted (Pleamar)</text>
+    <text x="55" y="519">Payrolls · BankAccounts · MedicalChecks · PaymentCards</text>
+    <text x="55" y="541" fill="#5b6475">ENCRYPTED with the key of Store; nothing that runs alone reads them</text>
+    <text x="55" y="563" fill="#5b6475">and no event ever carries their rows</text>
+  </g>
+
+  <rect x="700" y="20" width="280" height="320" rx="10" fill="#f3f6fc" stroke="#133687" stroke-width="2"/>
+  <text x="720" y="50" font-size="18" font-weight="700" fill="#133687">Warehouse</text>
+  <text x="720" y="80">Items</text>
+  <text x="720" y="102">Warehouses</text>
+  <text x="720" y="124">Stock · StockMovements</text>
+  <text x="720" y="146">Suppliers</text>
+  <text x="720" y="168">PurchaseOrders → PurchaseOrderLines</text>
+  <text x="720" y="190">Shipments</text>
+  <text x="720" y="212" fill="#5b6475">StockReservations (Marea)</text>
+  <text x="720" y="234" fill="#5b6475">ReturnReceipts (Marea)</text>
+  <text x="720" y="270" fill="#5b6475" font-size="12">Knows the products by their Sku</text>
+  <text x="720" y="288" fill="#5b6475" font-size="12">and the orders by their number,</text>
+  <text x="720" y="306" fill="#5b6475" font-size="12">never by a relation to Store</text>
+
+  <rect x="700" y="430" width="280" height="150" rx="10" fill="#ffffff" stroke="#133687" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="720" y="460" font-size="18" font-weight="700" fill="#133687">Headquarters</text>
+  <text x="720" y="482" fill="#5b6475">Pleamar, on a second server</text>
+  <text x="720" y="510">DailySales</text>
+  <text x="720" y="532">TournamentEntrySummaries</text>
+
+  <path d="M630 120 L700 120" stroke="#01898d" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="636" y="110" font-size="11" fill="#01898d">OrderPlaced</text>
+  <path d="M700 190 L630 190" stroke="#01898d" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="636" y="210" font-size="11" fill="#01898d">OrderShipped</text>
+  <path d="M630 520 C 665 520, 665 505, 700 505" fill="none" stroke="#01898d" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="634" y="540" font-size="11" fill="#01898d">DailySalesClosed</text>
+</svg>

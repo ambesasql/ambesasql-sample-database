@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:activity="using:DrUalcman.SampleDatabase.Showcase.Activity"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.SalesReadsPageView"
+             x:DataType="viewModels:SalesReadsPageViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="8">
+            <TextBlock Classes="pageTitle" Text="A few reads" />
+            <TextBlock Classes="explanation" Text="{Binding FirstReadExplanation}" />
+            <ItemsControl ItemsSource="{Binding Reads}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="viewModels:ReadOnRequestViewModel">
+                        <StackPanel Spacing="4" Margin="0,8,0,8">
+                            <TextBlock Classes="sectionTitle" Text="{Binding Statement.WhatItDoes}" TextWrapping="Wrap" />
+                            <views:SqlTextView Sql="{Binding Statement.Sql}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Classes="accent" Content="Run" Command="{Binding RunCommand}" IsEnabled="{Binding CanRun}" />
+                                <Button Content="Cancel" Command="{Binding CancelCommand}" IsEnabled="{Binding IsRunning}" />
+                                <TextBlock Classes="explanation" VerticalAlignment="Center" Text="{Binding ElapsedText}" />
+                            </StackPanel>
+                            <ContentControl Content="{Binding Result}" IsVisible="{Binding HasResult}">
+                                <ContentControl.ContentTemplate>
+                                    <DataTemplate DataType="activity:ReadAndItsRows">
+                                        <StackPanel Spacing="2">
+                                            <TextBlock Classes="failure" Text="{Binding Outcome.Message}" IsVisible="{Binding !Outcome.Succeeded}" />
+                                            <Border Classes="sqlBox" IsVisible="{Binding HasRows}">
+                                                <SelectableTextBlock Classes="sql" Text="{Binding IndentedRows}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ContentControl.ContentTemplate>
+                            </ContentControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="explanation" Text="{Binding QueriesOfTheEditionText}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

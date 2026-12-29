@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notifications, step by step: DrUalcman Judo Enterprises sample database</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/notifications">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/notifications">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/notifications">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/notifications">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/"><img src="/images/showcase.svg" alt="" width="36" height="36">DrUalcman Judo Enterprises sample database</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/community">Community</a>
+            <a href="/remanso">Remanso</a>
+            <a href="/marea">Marea</a>
+            <a href="/pleamar">Pleamar</a>
+            <a href="/downloads">Downloads</a>
+            <a href="/program">Program</a>
+            <a href="/import#passwords">Passwords</a>
+        </nav>
+        <a class="language" href="/es/notifications" hreflang="es">Español</a>
+    </div>
+</header>
+<main>
+    <h1>Notifications, step by step</h1>
+    <p class="lead">Three triggers of the sample say that something happened to whoever listens, when their statement is committed:
+        <code>order_placed</code>, <code>review_flagged</code> and <code>low_stock</code>. In AmbesaSQL® Community and every edition above it.</p>
+
+    <h2 id="two-consoles">1. Two consoles</h2>
+    <p>Open two consoles on the copy, one to listen and one to write:</p>
+    <pre><code>ambesasql -d DrUalcman -U dominus</code></pre>
+
+    <h2 id="the-first-one-listens">2. The first one listens</h2>
+    <pre><code>LISTEN order_placed;</code></pre>
+
+    <h2 id="the-second-one-places-an-order">3. The second one places an order</h2>
+    <pre><code>INSERT INTO Orders {"Customer": 5, "Channel": "online", "PlacedAt": "2026-11-30 12:00:00+01:00",
+                    "Lines": [{"Variant": 12, "Quantity": 1, "UnitPrice": 89.90}]}
+RETURNING OrderNumber;</code></pre>
+    <p>The first console receives <code>order_placed</code> with the number of the new order. A notification leaves only when its transaction commits:
+        inside <code>BEGIN</code> ... <code>ROLLBACK</code>, nobody hears anything.</p>
+
+    <h2 id="stop-listening">4. Stop listening</h2>
+    <pre><code>UNLISTEN order_placed;</code></pre>
+    <p>A notification says only that something happened, with a short text. To carry the data to another database, AmbesaSQL® Marea has
+        <a href="/events">events</a>. More in the <a href="/to/docs/sql">documentation of AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, its customers, clubs and products are invented; the cities and their coordinates are real.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>SQL database for .NET: standard SQL, nested JSON results and nothing to configure.</p>
+<form class="site-search" action="https://ambesasql.com/docs/search" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Search all of AmbesaSQL®" placeholder="Search AmbesaSQL®…"><button type="submit">Search</button></form></div>
+<div class="column"><h2 class="site-footer-title">Product</h2>
+<ul><li><a href="/to/ambesasql/features">Features</a></li><li><a href="/to/ambesasql/use-cases">Use cases</a></li><li><a href="/to/ambesasql/all-features">All features</a></li><li><a href="/to/ambesasql/performance">Performance</a></li><li><a href="/to/ambesasql/under-the-hood">Under the hood</a></li><li><a href="/to/demo">Demo in the browser</a></li><li><a href="/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/to/docs/console">ambesasql console</a></li><li><a href="/to/docs/mcp">MCP server</a></li><li><a href="/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/to/ambesasql/pricing">Editions and pricing</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentation</h2>
+<ul><li><a href="/to/ambesasql/how-to-use">How to use</a></li><li><a href="/to/docs/recommendations">Recommendations</a></li><li><a href="/to/docs/developers">Developers</a></li><li><a href="/to/docs/drivers">Drivers</a></li><li><a href="/to/docs/examples">Examples</a></li><li><a href="/to/docs/sql">SQL reference</a></li><li><a href="/to/docs/own-syntax">Own syntax</a></li><li><a href="/to/docs/ai-dialect-guide">Dialect guide for AI</a></li><li><a href="/to/docs/migration">Migration guides</a></li><li><a href="/to/converter">SQL converter</a></li><li><a href="/to/specifications">Specifications</a></li><li><a href="/to/docs/troubleshooting">Troubleshooting</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Company</h2>
+<ul><li><a href="/to/ambesasql/about">About us</a></li><li><a href="/to/ambesasql/partners">Partners</a></li><li><a href="/to/ambesasql/support">Support</a></li><li><a href="/to/ambesasql/contact">Contact</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Legal notice</a></li><li><a href="/to/ambesasql/eula">EULA</a></li><li><a href="/to/ambesasql/privacy">Privacy policy</a></li><li><a href="/to/ambesasql/cookies">Cookie policy</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. All rights reserved.</p><p>AmbesaSQL® is a registered trademark of Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

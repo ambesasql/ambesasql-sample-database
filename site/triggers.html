@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Triggers, step by step: DrUalcman Judo Enterprises sample database</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/triggers">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/triggers">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/triggers">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/triggers">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/"><img src="/images/showcase.svg" alt="" width="36" height="36">DrUalcman Judo Enterprises sample database</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/community">Community</a>
+            <a href="/remanso">Remanso</a>
+            <a href="/marea">Marea</a>
+            <a href="/pleamar">Pleamar</a>
+            <a href="/downloads">Downloads</a>
+            <a href="/program">Program</a>
+            <a href="/import#passwords">Passwords</a>
+        </nav>
+        <a class="language" href="/es/triggers" hreflang="es">Español</a>
+    </div>
+</header>
+<main>
+    <h1>Triggers, step by step</h1>
+    <p class="lead">The sample uses triggers for three things: the rules that a <code>CHECK</code> cannot write, the trace of what changed, and the work
+        that follows a sale. In AmbesaSQL® Community and every edition above it.</p>
+
+    <h2 id="connect-to-the-copy">1. Connect to the copy</h2>
+    <pre><code>ambesasql -d DrUalcman -U dominus</code></pre>
+
+    <h2 id="the-triggers-of-the-sample">2. The triggers of the sample</h2>
+    <pre><code>SELECT TRIGGER_NAME, EVENT_OBJECT_TABLE, ACTION_TIMING, EVENT_MANIPULATION
+FROM INFORMATION_SCHEMA.TRIGGERS
+ORDER BY EVENT_OBJECT_TABLE, TRIGGER_NAME;</code></pre>
+
+    <h2 id="a-change-of-price-leaves-its-trace">3. A change of price leaves its trace</h2>
+    <p><code>Products_audit_price</code> writes each change of price to <code>PriceHistory</code>:</p>
+    <pre><code>BEGIN;
+UPDATE Products SET Price = 94.90 WHERE Sku = 'JG-COMP-750';
+SELECT Product.Sku AS Sku, OldPrice, NewPrice, ChangedAt FROM PriceHistory ORDER BY Id DESC FETCH FIRST 1 ROW ONLY;
+ROLLBACK;</code></pre>
+    <pre class="result"><code>[{"sku":"JG-COMP-750","oldPrice":197.90,"newPrice":94.90,"changedAt":"..."}]</code></pre>
+
+    <h2 id="a-rule-that-a-check-cannot-write">4. A rule that a CHECK cannot write</h2>
+    <p>An athlete enters a tournament only in the category of their gender, age and weight on the day of the tournament: rows of other tables, which a
+        <code>CHECK</code> never reads. <code>TournamentEntries_category_fits</code> reads them with the function <code>WeightCategoryOf</code>
+        and stops the entry with <code>SIGNAL SQLSTATE '45004'</code> when it does not fit.</p>
+
+    <h2 id="the-work-that-follows-a-sale">5. The work that follows a sale</h2>
+    <p>In AmbesaSQL® Community, <code>OrderLines_take_stock</code> takes the units of each new line from the main warehouse, in the same transaction:
+        without enough stock, the order fails. AmbesaSQL® Remanso does the same across two databases, and AmbesaSQL® Marea with an event.</p>
+    <p>More in the <a href="/to/docs/sql">documentation of AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, its customers, clubs and products are invented; the cities and their coordinates are real.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>SQL database for .NET: standard SQL, nested JSON results and nothing to configure.</p>
+<form class="site-search" action="https://ambesasql.com/docs/search" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Search all of AmbesaSQL®" placeholder="Search AmbesaSQL®…"><button type="submit">Search</button></form></div>
+<div class="column"><h2 class="site-footer-title">Product</h2>
+<ul><li><a href="/to/ambesasql/features">Features</a></li><li><a href="/to/ambesasql/use-cases">Use cases</a></li><li><a href="/to/ambesasql/all-features">All features</a></li><li><a href="/to/ambesasql/performance">Performance</a></li><li><a href="/to/ambesasql/under-the-hood">Under the hood</a></li><li><a href="/to/demo">Demo in the browser</a></li><li><a href="/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/to/docs/console">ambesasql console</a></li><li><a href="/to/docs/mcp">MCP server</a></li><li><a href="/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/to/ambesasql/pricing">Editions and pricing</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentation</h2>
+<ul><li><a href="/to/ambesasql/how-to-use">How to use</a></li><li><a href="/to/docs/recommendations">Recommendations</a></li><li><a href="/to/docs/developers">Developers</a></li><li><a href="/to/docs/drivers">Drivers</a></li><li><a href="/to/docs/examples">Examples</a></li><li><a href="/to/docs/sql">SQL reference</a></li><li><a href="/to/docs/own-syntax">Own syntax</a></li><li><a href="/to/docs/ai-dialect-guide">Dialect guide for AI</a></li><li><a href="/to/docs/migration">Migration guides</a></li><li><a href="/to/converter">SQL converter</a></li><li><a href="/to/specifications">Specifications</a></li><li><a href="/to/docs/troubleshooting">Troubleshooting</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Company</h2>
+<ul><li><a href="/to/ambesasql/about">About us</a></li><li><a href="/to/ambesasql/partners">Partners</a></li><li><a href="/to/ambesasql/support">Support</a></li><li><a href="/to/ambesasql/contact">Contact</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Legal notice</a></li><li><a href="/to/ambesasql/eula">EULA</a></li><li><a href="/to/ambesasql/privacy">Privacy policy</a></li><li><a href="/to/ambesasql/cookies">Cookie policy</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. All rights reserved.</p><p>AmbesaSQL® is a registered trademark of Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

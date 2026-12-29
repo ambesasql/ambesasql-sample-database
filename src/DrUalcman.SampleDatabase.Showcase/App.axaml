@@ -1,0 +1,14 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DrUalcman.SampleDatabase.Showcase.App"
+             RequestedThemeVariant="Light">
+    <Application.Styles>
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Light" Accent="#133687" RegionColor="#F8FAFC" BaseHigh="#0F172A" ErrorText="#B91C1C" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+        <StyleInclude Source="avares://DrUalcman.SampleDatabase.Showcase/Styles/ShowcaseStyles.axaml" />
+    </Application.Styles>
+</Application>

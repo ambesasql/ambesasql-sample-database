@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.ServerConnectionFormView"
+             x:DataType="viewModels:ServerConnectionFormViewModel">
+    <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,4">
+            <Grid.Styles>
+                <Style Selector="TextBlock">
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="Margin" Value="0,0,12,0" />
+                </Style>
+                <Style Selector="TextBox">
+                    <Setter Property="Margin" Value="0,3" />
+                </Style>
+            </Grid.Styles>
+            <TextBlock Grid.Row="0" Text="Host" />
+            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Host}" />
+            <TextBlock Grid.Row="1" Text="Port" />
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Port}" />
+            <TextBlock Grid.Row="2" Text="User" />
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Username}" />
+            <TextBlock Grid.Row="3" Text="Password" />
+            <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Password}" PasswordChar="●" />
+            <TextBlock Grid.Row="4" Text="Database (optional)" />
+            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Database}" PlaceholderText="{Binding DatabasePlaceholder}" />
+            <TextBlock Grid.Row="5" Text="Certificate fingerprint" />
+            <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding CertificateFingerprint}" PlaceholderText="For the server's own certificate (SHA-256)" />
+        </Grid>
+        <Button Content="Connect" Command="{Binding ConnectCommand}" IsEnabled="{Binding !IsConnecting}" />
+        <TextBlock Classes="failure" Text="{Binding FailureMessage}" IsVisible="{Binding HasFailure}" />
+        <StackPanel Spacing="6" IsVisible="{Binding AsksToTrustTheCertificate}">
+            <TextBlock Classes="explanation" Text="The server presented a certificate this machine does not trust. Its SHA-256 fingerprint is:" />
+            <SelectableTextBlock Classes="sql" Text="{Binding UntrustedCertificateFingerprint}" />
+            <TextBlock Classes="explanation" Text="Trust it only if it is the one that the setup of your server showed." />
+            <Button Content="Trust this certificate" Command="{Binding TrustTheCertificateCommand}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jobs, step by step: DrUalcman Judo Enterprises sample database</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/jobs">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/jobs">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/jobs">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/jobs">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/"><img src="/images/showcase.svg" alt="" width="36" height="36">DrUalcman Judo Enterprises sample database</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/community">Community</a>
+            <a href="/remanso">Remanso</a>
+            <a href="/marea">Marea</a>
+            <a href="/pleamar">Pleamar</a>
+            <a href="/downloads">Downloads</a>
+            <a href="/program">Program</a>
+            <a href="/import#passwords">Passwords</a>
+        </nav>
+        <a class="language" href="/es/jobs" hreflang="es">Español</a>
+    </div>
+</header>
+<main>
+    <h1>Jobs, step by step</h1>
+    <p class="lead">The copy of AmbesaSQL® Remanso closes each month, replenishes the warehouses every morning and copies itself every night, with
+        scheduled jobs. In AmbesaSQL® Remanso, AmbesaSQL® Marea and AmbesaSQL® Pleamar.</p>
+
+    <h2 id="connect-to-store">1. Connect to Store</h2>
+    <pre><code>ambesasql -d Store -U dominus</code></pre>
+
+    <h2 id="the-jobs-and-their-next-run">2. The jobs and their next run</h2>
+    <pre><code>SELECT JOB_SCHEMA, JOB_NAME, SCHEDULE, STATUS, NEXT_RUN, LAST_RESULT, JOB_COMMENT
+FROM INFORMATION_SCHEMA.JOBS
+WHERE JOB_TYPE = 'USER'
+ORDER BY JOB_SCHEMA, JOB_NAME;</code></pre>
+    <p>Every job is <code>ACTIVE</code>. A job that should have run while the copy was not restored runs once, at once, and then follows its schedule.</p>
+
+    <h2 id="what-a-job-would-do">3. What a job would do</h2>
+    <pre><code>EXPLAIN JOB MonthlyClosing;</code></pre>
+
+    <h2 id="run-one-soon">4. Run one soon</h2>
+    <p>A job is never run by hand: to see one run, move it to a moment soon.</p>
+    <pre><code>ALTER JOB MonthlyClosing SCHEDULE AT TIMESTAMP '2027-01-15 10:30:00';</code></pre>
+    <p>with a time a minute from now. Then, how it went:</p>
+    <pre><code>SELECT JOB_NAME, STARTED_AT, ENDED_AT, OUTCOME, ATTEMPT, ROWS_AFFECTED, ERROR
+FROM INFORMATION_SCHEMA.JOB_RUNS
+ORDER BY STARTED_AT DESC
+FETCH FIRST 10 ROWS ONLY;</code></pre>
+
+    <h2 id="the-closings">5. The closings</h2>
+    <pre><code>SELECT ClosingMonth, OrderCount, SalesTotal, ReturnCount, PurchaseOrderCount, PurchasesTotal, ShipmentCount
+FROM MonthlyClosings
+ORDER BY ClosingMonth DESC
+FETCH FIRST 6 ROWS ONLY;</code></pre>
+    <p>The sales come from <code>Store</code> and the purchases and shipments from <code>Warehouse</code>, read with <code>Warehouse.PurchaseOrders</code>.
+        More in the <a href="/to/docs/sql">documentation of AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, its customers, clubs and products are invented; the cities and their coordinates are real.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>SQL database for .NET: standard SQL, nested JSON results and nothing to configure.</p>
+<form class="site-search" action="https://ambesasql.com/docs/search" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Search all of AmbesaSQL®" placeholder="Search AmbesaSQL®…"><button type="submit">Search</button></form></div>
+<div class="column"><h2 class="site-footer-title">Product</h2>
+<ul><li><a href="/to/ambesasql/features">Features</a></li><li><a href="/to/ambesasql/use-cases">Use cases</a></li><li><a href="/to/ambesasql/all-features">All features</a></li><li><a href="/to/ambesasql/performance">Performance</a></li><li><a href="/to/ambesasql/under-the-hood">Under the hood</a></li><li><a href="/to/demo">Demo in the browser</a></li><li><a href="/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/to/docs/console">ambesasql console</a></li><li><a href="/to/docs/mcp">MCP server</a></li><li><a href="/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/to/ambesasql/pricing">Editions and pricing</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentation</h2>
+<ul><li><a href="/to/ambesasql/how-to-use">How to use</a></li><li><a href="/to/docs/recommendations">Recommendations</a></li><li><a href="/to/docs/developers">Developers</a></li><li><a href="/to/docs/drivers">Drivers</a></li><li><a href="/to/docs/examples">Examples</a></li><li><a href="/to/docs/sql">SQL reference</a></li><li><a href="/to/docs/own-syntax">Own syntax</a></li><li><a href="/to/docs/ai-dialect-guide">Dialect guide for AI</a></li><li><a href="/to/docs/migration">Migration guides</a></li><li><a href="/to/converter">SQL converter</a></li><li><a href="/to/specifications">Specifications</a></li><li><a href="/to/docs/troubleshooting">Troubleshooting</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Company</h2>
+<ul><li><a href="/to/ambesasql/about">About us</a></li><li><a href="/to/ambesasql/partners">Partners</a></li><li><a href="/to/ambesasql/support">Support</a></li><li><a href="/to/ambesasql/contact">Contact</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Legal notice</a></li><li><a href="/to/ambesasql/eula">EULA</a></li><li><a href="/to/ambesasql/privacy">Privacy policy</a></li><li><a href="/to/ambesasql/cookies">Cookie policy</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. All rights reserved.</p><p>AmbesaSQL® is a registered trademark of Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

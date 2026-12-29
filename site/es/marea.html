@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AmbesaSQL® Marea: base de ejemplo DrUalcman Judo Enterprises</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/es/marea">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/marea">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/marea">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/marea">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/es/"><img src="/images/showcase.svg" alt="" width="36" height="36">Base de ejemplo DrUalcman Judo Enterprises</a>
+        <nav>
+            <a href="/es/">Inicio</a>
+            <a href="/es/community">Community</a>
+            <a href="/es/remanso">Remanso</a>
+            <a href="/es/marea" aria-current="page">Marea</a>
+            <a href="/es/pleamar">Pleamar</a>
+            <a href="/es/downloads">Descargas</a>
+            <a href="/es/program">Programa</a>
+            <a href="/es/import#passwords">Contraseñas</a>
+        </nav>
+        <a class="language" href="/marea" hreflang="en">English</a>
+    </div>
+</header>
+<main>
+    <h1>AmbesaSQL® Marea: eventos entre las bases, y filas que caducan</h1>
+    <p class="lead">Lo que AmbesaSQL® Remanso hace con tareas que miran cada hora, AmbesaSQL® Marea lo hace en el momento, con eventos: un pedido hecho en
+        <code>Store</code> reserva su stock en <code>Warehouse</code>, y un paquete que sale de <code>Warehouse</code> marca el pedido como enviado en
+        <code>Store</code>. Las sesiones, carritos y reservas viejas se van solas, con <code>TTL</code>.</p>
+    <a class="trial" href="/es/to/ambesasql/trial/marea">Pide la prueba de AmbesaSQL® Marea: 90 días</a>
+
+    <h2 id="what-it-holds">Qué tiene</h2>
+    <table>
+        <thead><tr><th>Base</th><th>Tablas, como las cuenta la licencia</th><th>Qué añade a AmbesaSQL® Remanso</th></tr></thead>
+        <tbody>
+        <tr><td><code>Store</code></td><td>41 y las 2 colas de eventos</td><td><code>AccessLogArchive</code>, el archivo que llena <code>TTL ... TO</code></td></tr>
+        <tr><td><code>Warehouse</code></td><td>10 y las 2 colas de eventos</td><td><code>StockReservations</code> y <code>ReturnReceipts</code>, que escriben los links</td></tr>
+        </tbody>
+    </table>
+    <p>El esquema está en <code>sql/marea/</code> del repositorio, después del de AmbesaSQL® Remanso. Quita el trigger y las cuatro tareas que sustituyen los
+        eventos y el <code>TTL</code>; el cierre mensual, la reposición y las copias se quedan.</p>
+
+    <h2 id="the-events">Los eventos</h2>
+    <table>
+        <thead><tr><th>Evento</th><th>De</th><th>A</th><th>Link</th><th>Qué pasa</th></tr></thead>
+        <tbody>
+        <tr><td><code>OrderPlaced</code></td><td>Store</td><td>Warehouse</td><td><code>ReserveStock</code></td><td>Las unidades de cada línea se reservan en el almacén principal</td></tr>
+        <tr><td><code>ReturnRequested</code></td><td>Store</td><td>Warehouse</td><td><code>ExpectReturn</code></td><td>La línea devuelta se espera en una semana; también un judogui de otra talla</td></tr>
+        <tr><td><code>VariantAdded</code></td><td>Store</td><td>Warehouse</td><td><code>AddItem</code></td><td>Una variante nueva pasa a ser un artículo</td></tr>
+        <tr><td><code>OrderShipped</code></td><td>Warehouse</td><td>Store</td><td><code>MarkShipped</code></td><td>El pedido queda enviado y se abre su encuesta</td></tr>
+        <tr><td><code>StockReceived</code></td><td>Warehouse</td><td>Store</td><td><code>AnswerBackInStock</code></td><td>Se responden los avisos de la variante, y <code>NOTIFY back_in_stock</code> se lo dice a la aplicación</td></tr>
+        </tbody>
+    </table>
+    <p>El trigger <code>Stock_send_received</code> es <code>NOT FOR EVENTS</code>: una escritura del stock hecha por un evento, como una reserva, nunca envía
+        un evento de vuelta a <code>Store</code>, así que ningún evento responde a otro en bucle.</p>
+
+    <h2 id="the-rows-that-expire">Las filas que caducan</h2>
+    <table>
+        <thead><tr><th>Tabla</th><th>Caduca</th></tr></thead>
+        <tbody>
+        <tr><td><code>WebSessions</code></td><td>30 días después de su último uso</td></tr>
+        <tr><td><code>Carts</code></td><td>60 días después de su último uso, con sus líneas</td></tr>
+        <tr><td><code>TournamentReservations</code></td><td>48 horas después de reservar la plaza, si no se pagó</td></tr>
+        <tr><td><code>AccessLog</code></td><td>Pasa a <code>AccessLogArchive</code> a los 90 días</td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="the-examples">Los ejemplos</h2>
+    <p>En <code>sql/marea/queries/</code>:</p>
+    <table>
+        <thead><tr><th>Archivo</th><th>Qué enseña</th></tr></thead>
+        <tbody>
+        <tr><td><code>01-row-expiry.sql</code></td><td>Cada <code>TTL</code> y su próxima pasada, y lo que el registro de accesos ya pasó a su archivo</td></tr>
+        <tr><td><code>02-events-and-links.sql</code></td><td>Los eventos, los links y los triggers que envían, en el catálogo</td></tr>
+        <tr><td><code>03-an-order-there-and-back.sql</code></td><td>Un pedido que va a <code>Warehouse</code> y vuelve enviado</td></tr>
+        <tr><td><code>04-event-log.sql</code></td><td><code>INFORMATION_SCHEMA.EVENT_LOG</code> y <code>EVENT_QUEUE</code></td></tr>
+        <tr><td><code>05-listen-event.sql</code></td><td><code>LISTEN EVENT</code>: una aplicación que recibe los datos de cada evento</td></tr>
+        </tbody>
+    </table>
+    <p>AmbesaSQL® Developer ejecuta esta copia incrustada en una aplicación, con todo lo de arriba.</p>
+
+    <h2 id="walk-through-a-feature">Recorre una función</h2>
+    <p><a href="/es/events">Eventos</a> · <a href="/es/jobs">Tareas</a> · <a href="/es/password">PASSWORD</a> · <a href="/es/triggers">Triggers</a> ·
+        <a href="/es/notifications">Avisos</a>. El SQL de los eventos y de la caducidad de filas está en la
+        <a href="/es/to/docs/sql">documentación de AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, sus clientes, clubes y productos son inventados; las ciudades y sus coordenadas son reales.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>Base de datos SQL para .NET: SQL estándar, resultados en JSON anidado y nada que configurar.</p>
+<form class="site-search" action="https://ambesasql.com/es/docs/buscar" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Buscar en todo AmbesaSQL®" placeholder="Buscar en AmbesaSQL®…"><button type="submit">Buscar</button></form></div>
+<div class="column"><h2 class="site-footer-title">Producto</h2>
+<ul><li><a href="/es/to/ambesasql/features">Ventajas</a></li><li><a href="/es/to/ambesasql/use-cases">Casos de uso</a></li><li><a href="/es/to/ambesasql/all-features">Todas las funciones</a></li><li><a href="/es/to/ambesasql/performance">Rendimiento</a></li><li><a href="/es/to/ambesasql/under-the-hood">Por dentro</a></li><li><a href="/es/to/demo">Demo en el navegador</a></li><li><a href="/es/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/es/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/es/to/docs/console">Consola ambesasql</a></li><li><a href="/es/to/docs/mcp">Servidor MCP</a></li><li><a href="/es/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/es/to/ambesasql/pricing">Ediciones y precios</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentación</h2>
+<ul><li><a href="/es/to/ambesasql/how-to-use">Cómo se usa</a></li><li><a href="/es/to/docs/recommendations">Recomendaciones</a></li><li><a href="/es/to/docs/developers">Desarrolladores</a></li><li><a href="/es/to/docs/drivers">Drivers</a></li><li><a href="/es/to/docs/examples">Ejemplos</a></li><li><a href="/es/to/docs/sql">Referencia de SQL</a></li><li><a href="/es/to/docs/own-syntax">Sintaxis propia</a></li><li><a href="/es/to/docs/ai-dialect-guide">Guía del dialecto para IA</a></li><li><a href="/es/to/docs/migration">Guías de migración</a></li><li><a href="/es/to/converter">Conversor de SQL</a></li><li><a href="/es/to/specifications">Especificaciones</a></li><li><a href="/es/to/docs/troubleshooting">Solución de problemas</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Empresa</h2>
+<ul><li><a href="/es/to/ambesasql/about">Quiénes somos</a></li><li><a href="/es/to/ambesasql/partners">Partners</a></li><li><a href="/es/to/ambesasql/support">Soporte</a></li><li><a href="/es/to/ambesasql/contact">Contacto</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Aviso legal</a></li><li><a href="/es/to/ambesasql/eula">EULA</a></li><li><a href="/es/to/ambesasql/privacy">Política de privacidad</a></li><li><a href="/es/to/ambesasql/cookies">Política de cookies</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. Todos los derechos reservados.</p><p>AmbesaSQL® es una marca registrada de Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

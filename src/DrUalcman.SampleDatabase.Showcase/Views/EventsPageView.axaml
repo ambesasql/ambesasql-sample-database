@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:events="using:DrUalcman.SampleDatabase.Showcase.Events"
+             xmlns:statements="using:DrUalcman.SampleDatabase.Showcase.Statements"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.EventsPageView"
+             x:DataType="viewModels:EventsPageViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="8">
+            <TextBlock Classes="pageTitle" Text="Events" />
+            <TextBlock Classes="explanation" Text="{Binding WhatEventsDoText}" />
+            <TextBlock Classes="failure" Text="{Binding NotLicensedText}" IsVisible="{Binding HasNotLicensedEvents}" />
+            <TextBlock Classes="failure" Text="{Binding NoWarehouseText}" IsVisible="{Binding !HasWarehouse}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="sectionTitle" Text="What each database sends, and who receives it" VerticalAlignment="Center" />
+                <Button Content="Read them again" Command="{Binding ReadAgainCommand}" />
+            </StackPanel>
+            <TextBlock Classes="explanation" Text="The last column says what Remanso does in place of each event." />
+            <TextBlock Classes="failure" Text="{Binding FlowsFailure}" IsVisible="{Binding FlowsFailure, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <DataGrid ItemsSource="{Binding Flows}" IsReadOnly="True" AutoGenerateColumns="False" CanUserSortColumns="False"
+                      GridLinesVisibility="Horizontal" MaxHeight="300">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Event" Binding="{Binding EventName}" />
+                    <DataGridTextColumn Header="Sent by" Binding="{Binding SentFrom}" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding EventStatus}" />
+                    <DataGridTextColumn Header="Received by" Binding="{Binding LinkText}" />
+                    <DataGridTextColumn Header="Link status" Binding="{Binding LinkStatusText}" />
+                    <DataGridTextColumn Header="Waiting" Binding="{Binding WaitingText}" />
+                    <DataGridTextColumn Header="What the link does" Binding="{Binding WhatTheLinkDoes}" />
+                    <DataGridTextColumn Header="Instead, in Remanso" Binding="{Binding InsteadInRemanso}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <ItemsControl ItemsSource="{Binding FlowStatements}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="statements:ShownStatement">
+                        <views:SqlTextView Sql="{Binding Sql}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="explanation" Text="{Binding ListenEventText}" />
+
+            <TextBlock Classes="sectionTitle" Text="Follow an order there and back" />
+            <TextBlock Classes="explanation"
+                       Text="The simulator places one order in Store; OrderPlaced takes it to Warehouse, which reserves its units. Then ship it from the warehouse: OrderShipped brings it back to Store, which marks it as shipped and opens its survey. Each step with its hour and its SQL." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Classes="accent" Content="Place an order and follow it" Command="{Binding FollowAnOrderCommand}" IsEnabled="{Binding CanFollowAnOrder}" />
+                <Button Classes="accent" Content="Ship" Command="{Binding ShipTheOrderCommand}" IsEnabled="{Binding CanShipTheOrder}" />
+                <Button Content="Stop waiting" Command="{Binding StopWaitingCommand}" IsVisible="{Binding IsFollowing}" />
+            </StackPanel>
+            <TextBlock Text="{Binding JourneyStateText}" TextWrapping="Wrap" FontWeight="SemiBold" />
+            <ItemsControl ItemsSource="{Binding JourneySteps}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="events:OrderJourneyStep">
+                        <StackPanel Spacing="2" Margin="0,4,0,4">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="{Binding AtText}" Opacity="0.7" />
+                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <TextBlock Classes="explanation" Text="{Binding Explanation}" />
+                            <views:ReadAndItsRowsView DataContext="{Binding Read}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Classes="sectionTitle" Text="The logs of both databases, in one list" />
+            <TextBlock Classes="explanation" Text="{Binding LogText}" />
+            <DataGrid ItemsSource="{Binding LogEntries}" IsReadOnly="True" AutoGenerateColumns="False" CanUserSortColumns="False"
+                      GridLinesVisibility="Horizontal" MaxHeight="360">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Logged" Binding="{Binding LoggedText}" />
+                    <DataGridTextColumn Header="In" Binding="{Binding LoggedIn}" />
+                    <DataGridTextColumn Header="Action" Binding="{Binding Action}" />
+                    <DataGridTextColumn Header="Event" Binding="{Binding EventName}" />
+                    <DataGridTextColumn Header="From" Binding="{Binding FromText}" />
+                    <DataGridTextColumn Header="Link" Binding="{Binding LinkText}" />
+                    <DataGridTextColumn Header="What it means" Binding="{Binding Meaning}" />
+                    <DataGridTextColumn Header="Error" Binding="{Binding ErrorText}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <ItemsControl ItemsSource="{Binding LogStatements}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="statements:ShownStatement">
+                        <views:SqlTextView Sql="{Binding Sql}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <StackPanel Spacing="8" IsVisible="{Binding HasHeadquarters}">
+                <TextBlock Classes="sectionTitle" Text="The queues between the two servers: event_alerts" />
+                <TextBlock Classes="explanation" Text="{Binding AlertsText}" />
+                <TextBlock Classes="explanation" Text="{Binding AlertsListeningText}" />
+                <DataGrid ItemsSource="{Binding Alerts}" IsReadOnly="True" AutoGenerateColumns="False" CanUserSortColumns="False"
+                          GridLinesVisibility="Horizontal" MaxHeight="260">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Received" Binding="{Binding ReceivedAtText}" />
+                        <DataGridTextColumn Header="Database" Binding="{Binding Database}" />
+                        <DataGridTextColumn Header="What the server says" Binding="{Binding Payload}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <ItemsControl ItemsSource="{Binding AlertStatements}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="statements:ShownStatement">
+                            <views:SqlTextView Sql="{Binding Sql}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

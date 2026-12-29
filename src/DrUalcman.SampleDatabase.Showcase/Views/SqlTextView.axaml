@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.SqlTextView">
+    <Border Classes="sqlBox">
+        <Grid ColumnDefinitions="*,Auto">
+            <SelectableTextBlock x:Name="SqlText" Classes="sql" />
+            <Button Grid.Column="1" Content="Copy" VerticalAlignment="Top" Margin="8,0,0,0" Click="OnCopyClick" />
+        </Grid>
+    </Border>
+</UserControl>

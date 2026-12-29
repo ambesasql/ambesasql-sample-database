@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AmbesaSQL® Pleamar: DrUalcman Judo Enterprises sample database</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/pleamar">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/pleamar">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/pleamar">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/pleamar">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/"><img src="/images/showcase.svg" alt="" width="36" height="36">DrUalcman Judo Enterprises sample database</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/community">Community</a>
+            <a href="/remanso">Remanso</a>
+            <a href="/marea">Marea</a>
+            <a href="/pleamar" aria-current="page">Pleamar</a>
+            <a href="/downloads">Downloads</a>
+            <a href="/program">Program</a>
+            <a href="/import#passwords">Passwords</a>
+        </nav>
+        <a class="language" href="/es/pleamar" hreflang="es">Español</a>
+    </div>
+</header>
+<main>
+    <h1>AmbesaSQL® Pleamar: encrypted tables and a second server</h1>
+    <p class="lead">The payrolls, bank accounts, medical checks and payment cards are encrypted in <code>Store</code>, next to tables that anyone reads.
+        <code>Headquarters</code>, on another AmbesaSQL® Server, receives the daily sales and the tournament entries by events, and never a row of an
+        encrypted table.</p>
+    <a class="trial" href="/to/ambesasql/trial/pleamar">Ask for the trial of AmbesaSQL® Pleamar: 30 days</a>
+
+    <h2 id="what-it-holds">What it holds</h2>
+    <table>
+        <thead><tr><th>Database</th><th>Server</th><th>What it adds to AmbesaSQL® Marea</th></tr></thead>
+        <tbody>
+        <tr><td><code>Store</code></td><td>The first</td><td>A key, and four tables <code>ENCRYPTED</code> with it: <code>Payrolls</code>, <code>BankAccounts</code>,
+            <code>MedicalChecks</code> and <code>PaymentCards</code>; the events <code>DailySalesClosed</code> and <code>EntryConfirmed</code></td></tr>
+        <tr><td><code>Warehouse</code></td><td>The first</td><td>Nothing: no event reaches an encrypted table</td></tr>
+        <tr><td><code>Headquarters</code></td><td>The second</td><td><code>DailySales</code> and <code>TournamentEntrySummaries</code>, written by two links to <code>Store</code></td></tr>
+        </tbody>
+    </table>
+    <p>The password of <code>Store</code> in this sample is public: <code>DrUalcman-Judo-Sample-2026</code> (with the others, in <a href="/import#passwords">every password of the sample</a>). In a real database, nobody can recover a lost
+        password: keep it where you keep the other important ones.</p>
+    <p>The schema is in <code>sql/pleamar/</code> of the repository. <code>Store.Server.sql</code> gives the two events to <code>Headquarters</code> with
+        <code>GRANT ... AT SERVER</code>: it is run on the server of <code>Store</code> once the copy is restored (see <a href="/downloads">Downloads</a>).</p>
+
+    <h2 id="two-servers-one-trial-each">Two servers, one trial each</h2>
+    <p>Both servers need AmbesaSQL® Pleamar, and a trial is one per account and machine: to try the events between two servers, each server needs its own,
+        so write to us and we will help. With one server, everything else of this copy runs.</p>
+    <p>How the two servers are joined, step by step (the name of each server, the <code>GRANT</code> on the server of <code>Store</code>, the links of
+        <code>Headquarters</code> and how to see an event arrive): <a href="/events#two-servers">Events, point 6</a>.</p>
+
+    <h2 id="the-examples">The examples</h2>
+    <p>In <code>sql/pleamar/queries/</code>:</p>
+    <table>
+        <thead><tr><th>File</th><th>What it shows</th></tr></thead>
+        <tbody>
+        <tr><td><code>01-encrypted-tables.sql</code></td><td>Without the password, the tables that are not encrypted are read, and an encrypted one fails with
+            <code>EncryptionKeyNotOpenException</code></td></tr>
+        <tr><td><code>02-with-the-password.sql</code></td><td>With <code>USE Store PASSWORD '...'</code>, the encrypted tables join the others as any table</td></tr>
+        <tr><td><code>03-headquarters.sql</code></td><td>What <code>Headquarters</code> received, and the state of its links to the other server</td></tr>
+        </tbody>
+    </table>
+    <pre><code>USE Store PASSWORD 'DrUalcman-Judo-Sample-2026';
+SELECT e.FirstName, e.LastName, d.Name AS Department, p.Gross, p.Net, p.TaxWithheld
+FROM Payrolls p
+JOIN Employees e ON e.Id = p.Employee.Id
+JOIN Departments d ON d.Id = e.Department.Id
+WHERE p.PayMonth = DATE '2026-11-01'
+ORDER BY p.Gross DESC
+FETCH FIRST 10 ROWS ONLY;</code></pre>
+    <p>Restored in an edition without encryption, <code>Store</code> is kept but not used, and <code>RESTORE</code> says so; it comes back whole with
+        AmbesaSQL® Pleamar. AmbesaSQL® Developer runs the encryption of this copy embedded in an application.</p>
+
+    <h2 id="walk-through-a-feature">Walk through a feature</h2>
+    <p><a href="/encryption">Encryption</a> · <a href="/events">Events</a> · <a href="/jobs">Jobs</a>. The SQL of encryption is in the
+        <a href="/to/docs/sql">documentation of AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, its customers, clubs and products are invented; the cities and their coordinates are real.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>SQL database for .NET: standard SQL, nested JSON results and nothing to configure.</p>
+<form class="site-search" action="https://ambesasql.com/docs/search" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Search all of AmbesaSQL®" placeholder="Search AmbesaSQL®…"><button type="submit">Search</button></form></div>
+<div class="column"><h2 class="site-footer-title">Product</h2>
+<ul><li><a href="/to/ambesasql/features">Features</a></li><li><a href="/to/ambesasql/use-cases">Use cases</a></li><li><a href="/to/ambesasql/all-features">All features</a></li><li><a href="/to/ambesasql/performance">Performance</a></li><li><a href="/to/ambesasql/under-the-hood">Under the hood</a></li><li><a href="/to/demo">Demo in the browser</a></li><li><a href="/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/to/docs/console">ambesasql console</a></li><li><a href="/to/docs/mcp">MCP server</a></li><li><a href="/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/to/ambesasql/pricing">Editions and pricing</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentation</h2>
+<ul><li><a href="/to/ambesasql/how-to-use">How to use</a></li><li><a href="/to/docs/recommendations">Recommendations</a></li><li><a href="/to/docs/developers">Developers</a></li><li><a href="/to/docs/drivers">Drivers</a></li><li><a href="/to/docs/examples">Examples</a></li><li><a href="/to/docs/sql">SQL reference</a></li><li><a href="/to/docs/own-syntax">Own syntax</a></li><li><a href="/to/docs/ai-dialect-guide">Dialect guide for AI</a></li><li><a href="/to/docs/migration">Migration guides</a></li><li><a href="/to/converter">SQL converter</a></li><li><a href="/to/specifications">Specifications</a></li><li><a href="/to/docs/troubleshooting">Troubleshooting</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Company</h2>
+<ul><li><a href="/to/ambesasql/about">About us</a></li><li><a href="/to/ambesasql/partners">Partners</a></li><li><a href="/to/ambesasql/support">Support</a></li><li><a href="/to/ambesasql/contact">Contact</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Legal notice</a></li><li><a href="/to/ambesasql/eula">EULA</a></li><li><a href="/to/ambesasql/privacy">Privacy policy</a></li><li><a href="/to/ambesasql/cookies">Cookie policy</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. All rights reserved.</p><p>AmbesaSQL® is a registered trademark of Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

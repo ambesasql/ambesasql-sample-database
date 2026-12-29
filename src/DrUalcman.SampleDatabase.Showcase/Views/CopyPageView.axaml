@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:copies="using:DrUalcman.SampleDatabase.Showcase.Copies"
+             xmlns:statements="using:DrUalcman.SampleDatabase.Showcase.Statements"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.CopyPageView"
+             x:DataType="viewModels:CopyPageViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="8">
+            <TextBlock Classes="pageTitle" Text="Restore a copy" />
+
+            <TextBlock Classes="sectionTitle" Text="Restored now" />
+            <TextBlock Classes="explanation" Text="No copy of the sample database is restored yet." IsVisible="{Binding !HasRestoredCopy}" />
+            <ItemsControl ItemsSource="{Binding RestoredDatabases}" IsVisible="{Binding HasRestoredCopy}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="copies:RestoredDatabase">
+                        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,2">
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" MinWidth="110" />
+                            <TextBlock Text="{Binding Folder}" Opacity="0.8" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Content="Drop this copy..." Command="{Binding RemoveRestoredCopyCommand}"
+                    IsVisible="{Binding CanDropTheCopy}" IsEnabled="{Binding CanChangeTheCopy}" />
+
+            <StackPanel Spacing="6" IsVisible="{Binding HasUnregisteredDatabases}">
+                <TextBlock Classes="sectionTitle" Text="Databases in the folder that this program does not know" />
+                <TextBlock Classes="explanation"
+                           Text="They were restored by another build of this program (a database with LOCATION belongs to the application that made it). Adopting them makes them of this one." />
+                <ItemsControl ItemsSource="{Binding UnregisteredDatabaseNames}" />
+                <Button Content="Adopt them" Command="{Binding AdoptUnregisteredDatabasesCommand}" IsEnabled="{Binding CanChangeTheCopy}" />
+            </StackPanel>
+
+            <TextBlock Classes="sectionTitle" Text="Choose a copy to restore" />
+            <TextBlock Classes="explanation" Text="{Binding ServerRestoreExplanation}" IsVisible="{Binding !RestoresCopies}" />
+            <StackPanel Spacing="8" IsVisible="{Binding RestoresCopies}">
+                <TextBlock Classes="explanation"
+                           Text="Choose the .zip files you downloaded from ambesasql.com: DrUalcman for Community, Store and Warehouse for Remanso, Marea and Pleamar. Choose them together, or one at a time: a database of the copy restored now is added to it, and nothing restored is dropped. A copy of a paid edition needs its license or its trial, installed below." />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Choose the files of the copy..." Command="{Binding ChooseCopyFilesCommand}" IsEnabled="{Binding CanChangeTheCopy}" />
+                    <Button Content="Change the folder..." Command="{Binding ChooseDatabaseFolderCommand}" IsEnabled="{Binding CanChangeTheCopy}"
+                            IsVisible="{Binding RestoresOnDisk}" />
+                </StackPanel>
+                <TextBlock Classes="explanation" Text="{Binding DatabaseFolder, StringFormat='The databases go to {0}'}" IsVisible="{Binding RestoresOnDisk}" />
+                <TextBlock Classes="explanation" Text="{Binding MemoryRestoreExplanation}" IsVisible="{Binding RestoresInMemory}" />
+                <StackPanel Spacing="4" IsVisible="{Binding RestoresOnTheServer}">
+                    <TextBlock Classes="explanation" Text="{Binding ServerFilesExplanation}" />
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="Folder of the files, as the server sees it" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <TextBox Grid.Column="1" Text="{Binding ServerFolderOfTheFiles}" IsEnabled="{Binding CanChangeTheCopy}" />
+                    </Grid>
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding SelectedFiles}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="copies:SampleCopyFile">
+                            <TextBlock Text="{Binding FileName}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding SelectionProblems}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="x:String">
+                            <TextBlock Classes="failure" Text="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding PlannedStatements}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="statements:ShownStatement">
+                            <views:SqlTextView Sql="{Binding Sql}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Classes="explanation" Text="{Binding WhatTheRestoreDoes}" IsVisible="{Binding CanRestore}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Classes="accent" Content="Restore" Command="{Binding RestoreCommand}" IsEnabled="{Binding CanRestore}" />
+                    <Button Content="Cancel" Command="{Binding CancelRestoreCommand}" IsVisible="{Binding IsRestoring}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="{Binding RestoringNow}" />
+                    <TextBlock Text="{Binding ElapsedText}" FontWeight="SemiBold" IsVisible="{Binding IsRestoring}" />
+                </StackPanel>
+                <TextBlock Classes="explanation"
+                           Text="A full copy has hundreds of thousands of files and takes some minutes; an antivirus that checks every new file makes it slower. Cancel stops the database being restored, which is left out whole, and does not start the next one." />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

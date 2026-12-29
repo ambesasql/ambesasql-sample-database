@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cifrado, paso a paso: base de ejemplo DrUalcman Judo Enterprises</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/es/encryption">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/encryption">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/encryption">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/encryption">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/es/"><img src="/images/showcase.svg" alt="" width="36" height="36">Base de ejemplo DrUalcman Judo Enterprises</a>
+        <nav>
+            <a href="/es/">Inicio</a>
+            <a href="/es/community">Community</a>
+            <a href="/es/remanso">Remanso</a>
+            <a href="/es/marea">Marea</a>
+            <a href="/es/pleamar">Pleamar</a>
+            <a href="/es/downloads">Descargas</a>
+            <a href="/es/program">Programa</a>
+            <a href="/es/import#passwords">Contraseñas</a>
+        </nav>
+        <a class="language" href="/encryption" hreflang="en">English</a>
+    </div>
+</header>
+<main>
+    <h1>Cifrado, paso a paso</h1>
+    <p class="lead">En la copia de AmbesaSQL® Pleamar, <code>Store</code> tiene una clave, y cuatro tablas están cifradas con ella: las nóminas, las cuentas
+        bancarias, los reconocimientos médicos y las tarjetas de pago. El resto de <code>Store</code> se lee como siempre. En AmbesaSQL® Pleamar.</p>
+
+    <h2 id="without-the-password">1. Sin la contraseña</h2>
+    <pre><code>ambesasql -d Store -U dominus</code></pre>
+    <pre><code>SELECT COUNT(*) AS Employees FROM Employees;
+SELECT COUNT(*) AS Payrolls FROM Payrolls;</code></pre>
+    <p>La primera responde; la segunda falla con <code>EncryptionKeyNotOpenException</code> (28000), porque la sesión no ha dado la contraseña.</p>
+
+    <h2 id="with-the-password">2. Con la contraseña</h2>
+    <pre><code>ALTER DATABASE Store OPEN KEY 'DrUalcman-Judo-Sample-2026';
+SELECT e.FirstName, e.LastName, p.Gross, p.Net
+FROM Payrolls p JOIN Employees e ON e.Id = p.Employee.Id
+WHERE p.PayMonth = DATE '2026-11-01'
+ORDER BY p.Gross DESC
+FETCH FIRST 5 ROWS ONLY;</code></pre>
+    <p>Los índices, <code>JOIN</code> y <code>ORDER BY</code> funcionan como en cualquier tabla.</p>
+
+    <h2 id="which-tables-are-encrypted">3. Qué tablas están cifradas</h2>
+    <pre><code>SELECT TABLE_NAME, ENCRYPTED, ROW_COUNT
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA = 'Store' AND ENCRYPTED = 'YES';</code></pre>
+
+    <h2 id="what-never-reads-them">4. Lo que nunca las lee</h2>
+    <p>Nada de lo que se ejecuta solo lee una tabla cifrada: ni un trigger de una tabla sin cifrar, ni una tarea, ni un <code>TTL</code>, ni un evento. Por eso
+        <code>Headquarters</code>, en el segundo servidor, recibe las ventas de cada día y las inscripciones de los torneos, y nunca una nómina.</p>
+    <div class="note">La contraseña de esta base de ejemplo es pública, como <a href="/es/import#passwords">las demás</a>. En una base de verdad, nadie puede recuperar una contraseña perdida: no hay puerta trasera.</div>
+    <p>Más en la <a href="/es/to/docs/sql">documentación de AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, sus clientes, clubes y productos son inventados; las ciudades y sus coordenadas son reales.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>Base de datos SQL para .NET: SQL estándar, resultados en JSON anidado y nada que configurar.</p>
+<form class="site-search" action="https://ambesasql.com/es/docs/buscar" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Buscar en todo AmbesaSQL®" placeholder="Buscar en AmbesaSQL®…"><button type="submit">Buscar</button></form></div>
+<div class="column"><h2 class="site-footer-title">Producto</h2>
+<ul><li><a href="/es/to/ambesasql/features">Ventajas</a></li><li><a href="/es/to/ambesasql/use-cases">Casos de uso</a></li><li><a href="/es/to/ambesasql/all-features">Todas las funciones</a></li><li><a href="/es/to/ambesasql/performance">Rendimiento</a></li><li><a href="/es/to/ambesasql/under-the-hood">Por dentro</a></li><li><a href="/es/to/demo">Demo en el navegador</a></li><li><a href="/es/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/es/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/es/to/docs/console">Consola ambesasql</a></li><li><a href="/es/to/docs/mcp">Servidor MCP</a></li><li><a href="/es/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/es/to/ambesasql/pricing">Ediciones y precios</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentación</h2>
+<ul><li><a href="/es/to/ambesasql/how-to-use">Cómo se usa</a></li><li><a href="/es/to/docs/recommendations">Recomendaciones</a></li><li><a href="/es/to/docs/developers">Desarrolladores</a></li><li><a href="/es/to/docs/drivers">Drivers</a></li><li><a href="/es/to/docs/examples">Ejemplos</a></li><li><a href="/es/to/docs/sql">Referencia de SQL</a></li><li><a href="/es/to/docs/own-syntax">Sintaxis propia</a></li><li><a href="/es/to/docs/ai-dialect-guide">Guía del dialecto para IA</a></li><li><a href="/es/to/docs/migration">Guías de migración</a></li><li><a href="/es/to/converter">Conversor de SQL</a></li><li><a href="/es/to/specifications">Especificaciones</a></li><li><a href="/es/to/docs/troubleshooting">Solución de problemas</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Empresa</h2>
+<ul><li><a href="/es/to/ambesasql/about">Quiénes somos</a></li><li><a href="/es/to/ambesasql/partners">Partners</a></li><li><a href="/es/to/ambesasql/support">Soporte</a></li><li><a href="/es/to/ambesasql/contact">Contacto</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Aviso legal</a></li><li><a href="/es/to/ambesasql/eula">EULA</a></li><li><a href="/es/to/ambesasql/privacy">Política de privacidad</a></li><li><a href="/es/to/ambesasql/cookies">Política de cookies</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. Todos los derechos reservados.</p><p>AmbesaSQL® es una marca registrada de Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:twoServers="using:DrUalcman.SampleDatabase.Showcase.TwoServers"
+             xmlns:statements="using:DrUalcman.SampleDatabase.Showcase.Statements"
+             xmlns:events="using:DrUalcman.SampleDatabase.Showcase.Events"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.HeadquartersPageView"
+             x:DataType="viewModels:HeadquartersPageViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="8">
+            <TextBlock Classes="pageTitle" Text="Headquarters, on a second server" />
+            <TextBlock Classes="explanation" Text="{Binding WhatItIsText}" />
+
+            <TextBlock Classes="sectionTitle" Text="The server of Headquarters" />
+            <StackPanel Spacing="6" IsVisible="{Binding IsNotConnected}">
+                <TextBlock Classes="explanation" Text="{Binding SetupIsNotOfThisProgramText}" />
+                <ContentControl Content="{Binding Server}">
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate DataType="viewModels:ServerConnectionFormViewModel">
+                            <views:ServerConnectionFormView />
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
+            </StackPanel>
+            <StackPanel Spacing="6" IsVisible="{Binding IsConnected}">
+                <TextBlock Text="{Binding ConnectedText}" FontWeight="SemiBold" />
+                <TextBlock Classes="explanation" Text="{Binding LicenseOfTheServerText}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Read again" Command="{Binding ReadAgainCommand}" />
+                    <Button Content="Disconnect" Command="{Binding DisconnectCommand}" />
+                </StackPanel>
+                <TextBlock Classes="explanation" Text="{Binding HeadquartersText}" />
+            </StackPanel>
+
+            <StackPanel Spacing="6" IsVisible="{Binding ChoosesTheFileOfHeadquarters}">
+                <TextBlock Classes="sectionTitle" Text="Restore Headquarters there" />
+                <TextBlock Classes="explanation" Text="{Binding ServerFilesExplanation}" />
+                <Button Content="Choose DrUalcman-Pleamar-Headquarters.zip..." Command="{Binding ChooseTheFileOfHeadquartersCommand}" />
+                <Grid ColumnDefinitions="Auto,*">
+                    <TextBlock Text="Folder of the file, as the server sees it" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <TextBox Grid.Column="1" Text="{Binding ServerFolderOfTheFile}" />
+                </Grid>
+                <ContentControl Content="{Binding PlannedRestore}">
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate DataType="statements:ShownStatement">
+                            <views:SqlTextView Sql="{Binding Sql}" />
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Classes="accent" Content="Restore" Command="{Binding RestoreHeadquartersCommand}" IsEnabled="{Binding CanRestoreHeadquarters}" />
+                    <Button Content="Cancel" Command="{Binding CancelRestoreCommand}" IsVisible="{Binding IsRestoring}" />
+                    <TextBlock Text="{Binding ElapsedText}" FontWeight="SemiBold" VerticalAlignment="Center" IsVisible="{Binding IsRestoring}" />
+                </StackPanel>
+                <TextBlock Classes="explanation" Text="{Binding RestoreText}" />
+            </StackPanel>
+            <TextBlock Classes="explanation" IsVisible="{Binding CannotRestoreHeadquarters}"
+                       Text="Only dominus restores a copy on AmbesaSQL® Server (42501 for any other user). Connect to this server as dominus, or follow the import guide." />
+
+            <StackPanel Spacing="8" IsVisible="{Binding HasHeadquarters}">
+                <TextBlock Classes="sectionTitle" Text="Its tables" />
+                <ItemsControl ItemsSource="{Binding Tables}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="twoServers:HeadquartersTable">
+                            <Grid ColumnDefinitions="230,100,*" Margin="0,2">
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Column="1" Text="{Binding RowsText}" HorizontalAlignment="Right" Margin="0,0,16,0" />
+                                <TextBlock Grid.Column="2" Text="{Binding Comment}" Opacity="0.8" TextWrapping="Wrap" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Classes="sectionTitle" Text="Its links, from the server of Store" />
+                <TextBlock Classes="explanation" Text="{Binding LinksText}" />
+                <ItemsControl ItemsSource="{Binding Links}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="twoServers:HeadquartersLink">
+                            <Grid ColumnDefinitions="170,300,110,*" Margin="0,2">
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Column="1" Text="{Binding FromText}" TextWrapping="Wrap" />
+                                <TextBlock Grid.Column="2" Text="{Binding Status}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Column="3" Text="{Binding Meaning}" Opacity="0.8" TextWrapping="Wrap" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding ReadStatements}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="statements:ShownStatement">
+                            <views:SqlTextView Sql="{Binding Sql}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Classes="sectionTitle" Text="Between the two servers" />
+                <TextBlock Classes="explanation" Text="{Binding BetweenTheServersText}" />
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+                    <Grid.Styles>
+                        <Style Selector="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="Margin" Value="0,0,12,0" />
+                        </Style>
+                        <Style Selector="TextBox">
+                            <Setter Property="Margin" Value="0,3" />
+                        </Style>
+                    </Grid.Styles>
+                    <TextBlock Text="ServerName of the server of Headquarters" />
+                    <TextBox Grid.Column="1" Text="{Binding ServerNameOfHeadquarters}" />
+                    <TextBlock Grid.Row="1" Text="Server of Store, as Headquarters reaches it" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding StoreServerAddress}" />
+                    <TextBlock Grid.Row="2" Text="Certificate fingerprint of the server of Store" />
+                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding StoreServerFingerprint}" PlaceholderText="Empty when its certificate is trusted by the system" />
+                </Grid>
+                <TextBlock Classes="explanation" Text="{Binding GrantStatement.WhatItDoes}" />
+                <views:SqlTextView Sql="{Binding GrantStatement.Sql}" />
+                <Button Content="Give the events to Headquarters..." Command="{Binding GiveTheEventsToHeadquartersCommand}" IsEnabled="{Binding CanWorkBetweenTheServers}" />
+                <ItemsControl ItemsSource="{Binding LinkStatements}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="statements:ShownStatement">
+                            <StackPanel Spacing="0">
+                                <TextBlock Classes="explanation" Text="{Binding WhatItDoes}" />
+                                <views:SqlTextView Sql="{Binding Sql}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Content="Create the links again..." Command="{Binding CreateTheLinksAgainCommand}" IsEnabled="{Binding CanWorkBetweenTheServers}" />
+
+                <TextBlock Classes="sectionTitle" Text="An entry, from one server to the other" />
+                <TextBlock Classes="explanation"
+                           Text="Enters a customer who fits a category of the last tournament in Store, and waits for the summary of that category to change in Headquarters. What it writes stays in the copy." />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Classes="accent" Content="Enter an athlete and follow it" Command="{Binding FollowAnEntryCommand}" IsEnabled="{Binding CanFollowAnEntry}" />
+                    <Button Content="Stop waiting" Command="{Binding StopWaitingCommand}" IsVisible="{Binding IsWorking}" />
+                </StackPanel>
+                <TextBlock Classes="explanation" Text="{Binding JourneyStateText}" />
+                <ItemsControl ItemsSource="{Binding JourneySteps}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="events:OrderJourneyStep">
+                            <StackPanel Spacing="2" Margin="0,4">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="{Binding AtText}" Opacity="0.8" />
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                </StackPanel>
+                                <TextBlock Classes="explanation" Text="{Binding Explanation}" />
+                                <views:ReadAndItsRowsView DataContext="{Binding Read}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

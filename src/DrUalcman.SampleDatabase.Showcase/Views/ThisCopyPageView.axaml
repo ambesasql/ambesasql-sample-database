@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:recognition="using:DrUalcman.SampleDatabase.Showcase.Recognition"
+             xmlns:statements="using:DrUalcman.SampleDatabase.Showcase.Statements"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.ThisCopyPageView"
+             x:DataType="viewModels:ThisCopyPageViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="8">
+            <TextBlock Classes="pageTitle" Text="This copy" />
+            <TextBlock Classes="copyHeadline" Text="{Binding RecognizedCopy.Headline}" />
+            <TextBlock Classes="explanation" Text="{Binding RecognizedCopy.HowItWasRecognized}" />
+            <TextBlock Classes="explanation" Text="{Binding EditionsText}" />
+            <TextBlock Classes="failure" Text="{Binding MissingWarehouseText}" IsVisible="{Binding HasMissingWarehouse}" />
+            <ContentControl Content="{Binding StorePassword}">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate DataType="viewModels:StorePasswordViewModel">
+                        <views:StorePasswordView />
+                    </DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
+
+            <ItemsControl ItemsSource="{Binding LockedPartsGroups}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="recognition:LockedPartsGroup">
+                        <Border Classes="lockedParts">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                <ItemsControl ItemsSource="{Binding WhatDoesNotRun}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="x:String">
+                                            <TextBlock Classes="explanation" Text="{Binding StringFormat='• {0}'}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <HyperlinkButton Content="{Binding TrialText}" NavigateUri="{Binding TrialLink}" Padding="0" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Classes="sectionTitle" Text="Its databases" IsVisible="{Binding HasDatabases}" />
+            <ItemsControl ItemsSource="{Binding Databases}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="recognition:CopyDatabaseSummary">
+                        <StackPanel Spacing="2" Margin="0,4">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" MinWidth="110" />
+                                <TextBlock Text="{Binding TablesAndSize}" />
+                            </StackPanel>
+                            <TextBlock Classes="explanation" Opacity="0.8" Text="{Binding Folder}" />
+                            <TextBlock Classes="explanation" Text="{Binding BiggestTables, StringFormat='Rows of its biggest tables: {0}'}" />
+                            <TextBlock Classes="explanation" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <StackPanel Spacing="6" IsVisible="{Binding IsSampleCopy}">
+                <TextBlock Classes="sectionTitle" Text="What this copy brings: how the work between the two databases changes" />
+                <TextBlock Classes="explanation"
+                           Text="Each copy contains the one before it. Its column is marked; the screens on the left show it working." />
+                <ItemsControl ItemsSource="{Binding WorkRows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="recognition:WorkRowOfTheCopy">
+                            <Grid ColumnDefinitions="180,*" Margin="0,1">
+                                <TextBlock Text="{Binding Work}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,8,4" />
+                                <ItemsControl Grid.Column="1" ItemsSource="{Binding Cells}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Rows="1" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="recognition:WorkCell">
+                                            <Border Classes="workCell" Classes.thisEdition="{Binding IsThisEdition}">
+                                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Spacing="6" IsVisible="{Binding HasAutomation}">
+                <TextBlock Classes="sectionTitle" Text="What runs by itself" />
+                <TextBlock Classes="explanation" Text="{Binding AutomationText}" />
+                <TextBlock Classes="explanation" Text="{Binding BackupsText}" IsVisible="{Binding HasBackupJobs}" />
+                <views:SqlTextView Sql="{Binding DropBackupJobsSql}" IsVisible="{Binding HasBackupJobs}" />
+            </StackPanel>
+
+            <TextBlock Classes="sectionTitle" Text="How this screen knows it: the catalog, nothing that reads rows" />
+            <ItemsControl ItemsSource="{Binding CatalogQueriesThatRan}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="statements:ShownStatement">
+                        <StackPanel Spacing="0">
+                            <TextBlock Classes="explanation" Text="{Binding WhatItDoes}" />
+                            <views:SqlTextView Sql="{Binding Sql}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

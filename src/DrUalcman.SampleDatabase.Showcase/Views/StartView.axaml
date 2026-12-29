@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.StartView"
+             x:DataType="viewModels:StartViewModel">
+    <ScrollViewer>
+        <StackPanel MaxWidth="760" HorizontalAlignment="Left" Spacing="10">
+            <TextBlock Classes="pageTitle" Text="DrUalcman Judo Enterprises, the sample database of AmbesaSQL®" />
+            <TextBlock Classes="explanation"
+                       Text="This program restores the copy of the sample database you downloaded, knows which copy it is, and shows what that copy brings while the engine works. It is not a manager: every action shows the SQL it runs." />
+
+            <TextBlock Classes="sectionTitle" Text="Use the engine in this program" />
+            <TextBlock Classes="explanation"
+                       Text="The engine runs inside this program, as in any application with AmbesaSQL® embedded. Without a license it is Community: one database. The copies of Remanso, Marea and Pleamar need their license or their trial." />
+            <TextBlock Classes="explanation" Text="Where the engine keeps the databases of every copy you restore:" />
+            <RadioButton GroupName="EmbeddedEngineStorage" IsChecked="{Binding KeepsDatabasesOnDisk}"
+                         Content="On disk, in a folder of your user data: the copy is still there the next time you open the program" />
+            <RadioButton GroupName="EmbeddedEngineStorage" IsChecked="{Binding KeepsDatabasesInMemory}"
+                         Content="In memory: nothing of the copy is written to your drive, and it is gone when the program closes" />
+            <TextBlock Classes="explanation" IsVisible="{Binding KeepsDatabasesInMemory}"
+                       Text="The copy needs as much memory as it takes on disk (a full copy of a paid edition, about 110 MB, and more with what the engine keeps around it). The .zip files are only read. The license lives in memory too: the one this program saved on disk, if any, is installed when the engine starts, and one installed now lasts until the program closes. The backup jobs of the copies still write their files on disk, where their BACKUP says." />
+            <Button Classes="accent" Content="Use the engine in this program" Command="{Binding UseTheEngineInThisProgramCommand}" />
+
+            <TextBlock Classes="sectionTitle" Text="Connect to AmbesaSQL® Server" />
+            <TextBlock Classes="explanation"
+                       Text="For a copy on a server: as dominus, this program restores it there; any other user sees the copy already restored, as the import guide says. The password is asked every time and never saved." />
+            <ContentControl Content="{Binding Server}">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate DataType="viewModels:ServerConnectionFormViewModel">
+                        <views:ServerConnectionFormView />
+                    </DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

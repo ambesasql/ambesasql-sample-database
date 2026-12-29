@@ -1,0 +1,25 @@
+City;District;OpensAt;ClosesAt;OpeningDays
+Valencia;Centro;10:00;20:30;monday,tuesday,wednesday,thursday,friday,saturday
+Valencia;Campanar;10:00;21:00;monday,tuesday,wednesday,thursday,friday,saturday
+Madrid;Chamberí;10:00;20:30;monday,tuesday,wednesday,thursday,friday,saturday
+Madrid;Retiro;10:00;20:30;monday,tuesday,wednesday,thursday,friday,saturday
+Madrid;Moncloa;10:00;21:00;monday,tuesday,wednesday,thursday,friday,saturday,sunday
+Barcelona;Eixample;10:00;20:30;monday,tuesday,wednesday,thursday,friday,saturday
+Barcelona;Gràcia;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Sevilla;;10:00;20:30;monday,tuesday,wednesday,thursday,friday,saturday
+Zaragoza;;10:00;20:30;monday,tuesday,wednesday,thursday,friday,saturday
+Málaga;;10:00;20:30;monday,tuesday,wednesday,thursday,friday,saturday
+Murcia;;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Palma;;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Las Palmas de Gran Canaria;;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Bilbao;;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Alicante;;10:00;20:30;monday,tuesday,wednesday,thursday,friday,saturday
+Valladolid;;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Vigo;;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Granada;;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Pamplona;;10:00;20:00;monday,tuesday,wednesday,thursday,friday
+San Sebastián;;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Lisboa;;10:00;20:00;monday,tuesday,wednesday,thursday,friday,saturday
+Porto;;10:00;19:30;monday,tuesday,wednesday,thursday,friday,saturday
+Paris;;10:00;19:00;tuesday,wednesday,thursday,friday,saturday
+Toulouse;;10:00;19:00;monday,tuesday,wednesday,thursday,friday,saturday

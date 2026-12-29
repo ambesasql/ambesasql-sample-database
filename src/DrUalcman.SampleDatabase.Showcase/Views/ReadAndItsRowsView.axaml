@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:activity="using:DrUalcman.SampleDatabase.Showcase.Activity"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.ReadAndItsRowsView"
+             x:DataType="activity:ReadAndItsRows">
+    <StackPanel Spacing="2" Margin="0,0,0,10">
+        <TextBlock Classes="explanation" Text="{Binding Outcome.Statement.WhatItDoes}" />
+        <views:SqlTextView Sql="{Binding Outcome.Statement.Sql}" />
+        <TextBlock Classes="failure" Text="{Binding Outcome.Message}" IsVisible="{Binding !Outcome.Succeeded}" />
+        <Border Classes="sqlBox" IsVisible="{Binding HasRows}">
+            <SelectableTextBlock Classes="sql" Text="{Binding IndentedRows}" />
+        </Border>
+    </StackPanel>
+</UserControl>

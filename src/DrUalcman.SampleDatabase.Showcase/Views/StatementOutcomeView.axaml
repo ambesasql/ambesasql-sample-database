@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:statements="using:DrUalcman.SampleDatabase.Showcase.Statements"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.StatementOutcomeView"
+             x:DataType="statements:StatementOutcome">
+    <StackPanel Margin="0,0,0,14" Spacing="2">
+        <TextBlock Text="{Binding Statement.WhatItDoes}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <views:SqlTextView Sql="{Binding Statement.Sql}" />
+        <TextBlock Classes="explanation" Text="{Binding Message}" IsVisible="{Binding Succeeded}" />
+        <TextBlock Classes="failure" Text="{Binding Message}" IsVisible="{Binding !Succeeded}" />
+        <TextBlock Classes="explanation" Opacity="0.7" Text="{Binding Elapsed, StringFormat='Took {0:h\\:mm\\:ss\\.f}'}" />
+    </StackPanel>
+</UserControl>

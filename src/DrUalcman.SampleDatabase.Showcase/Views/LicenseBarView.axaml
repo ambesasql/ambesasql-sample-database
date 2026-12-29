@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.LicenseBarView"
+             x:DataType="viewModels:LicenseBarViewModel">
+    <Border Classes="licenseBar">
+        <StackPanel Spacing="6">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding LicenseSummary}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding LicenseAttention}" TextWrapping="Wrap" IsVisible="{Binding HasLicenseAttention}" />
+                    <TextBlock Text="{Binding EngineDescription}" Opacity="0.8" />
+                    <TextBlock Text="{Binding HowTheServerGetsItsLicense}" TextWrapping="Wrap" Opacity="0.8" IsVisible="{Binding ExplainsHowTheServerGetsItsLicense}" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Install a license file..." Command="{Binding InstallLicenseCommand}" IsVisible="{Binding InstallsLicenses}" />
+                <Button Grid.Column="2" Content="Write the license..." Command="{Binding WriteTheLicenseStatementCommand}" IsVisible="{Binding InstallsLicenses}" />
+            </Grid>
+            <StackPanel Spacing="6" IsVisible="{Binding WritesTheLicenseStatement}">
+                <TextBlock Text="{Binding WrittenStatementExplanation}" TextWrapping="Wrap" />
+                <TextBox Classes="licenseStatement" Text="{Binding WrittenLicenseStatement}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60" MaxHeight="160"
+                         PlaceholderText="K7Q2M-9XD4T-RBH8N-...   or   ALTER SYSTEM SET LICENSE = 'K7Q2M-9XD4T-RBH8N-...';" />
+                <TextBlock Classes="licenseProblem" Text="{Binding WrittenStatementProblem}" TextWrapping="Wrap" IsVisible="{Binding HasWrittenStatementProblem}" />
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                    <Button Content="Install it" Command="{Binding RunTheWrittenLicenseStatementCommand}" />
+                    <Button Content="Close" Command="{Binding CloseTheWrittenLicenseStatementCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DrUalcman.SampleDatabase.Generator/DrUalcman.SampleDatabase.Generator.csproj" />
+    <Project Path="src/DrUalcman.SampleDatabase.LocalSite/DrUalcman.SampleDatabase.LocalSite.csproj" />
+    <Project Path="src/DrUalcman.SampleDatabase.Showcase/DrUalcman.SampleDatabase.Showcase.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DrUalcman.SampleDatabase.Generator.Tests/DrUalcman.SampleDatabase.Generator.Tests.csproj" />
+    <Project Path="tests/DrUalcman.SampleDatabase.LocalSite.Tests/DrUalcman.SampleDatabase.LocalSite.Tests.csproj" />
+    <Project Path="tests/DrUalcman.SampleDatabase.Showcase.Tests/DrUalcman.SampleDatabase.Showcase.Tests.csproj" />
+  </Folder>
+</Solution>

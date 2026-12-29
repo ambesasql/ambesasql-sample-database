@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             xmlns:activity="using:DrUalcman.SampleDatabase.Showcase.Activity"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.EncryptedTablesPageView"
+             x:DataType="viewModels:EncryptedTablesPageViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="8">
+            <TextBlock Classes="pageTitle" Text="Encrypted tables" />
+            <TextBlock Classes="explanation" Text="{Binding WhatEncryptionDoesText}" />
+            <TextBlock Classes="explanation" Text="{Binding NothingRunsAloneText}" />
+            <Border Classes="lockedParts" IsVisible="{Binding HasLockedStore}">
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="explanation" Text="{Binding LockedStoreText}" />
+                    <HyperlinkButton Content="{Binding TrialText}" NavigateUri="{Binding TrialLink}" Padding="0" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Spacing="8" IsVisible="{Binding !HasLockedStore}">
+                <views:StorePasswordView DataContext="{Binding StorePassword}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Classes="sectionTitle" Text="The encrypted tables of Store" VerticalAlignment="Center" />
+                    <Button Content="Read them again" Command="{Binding ReadAgainCommand}" />
+                </StackPanel>
+                <TextBlock Classes="explanation" Text="Choose a table to read it: without the password, the engine says why it does not; with it, its rows." />
+                <TextBlock Classes="failure" Text="{Binding TablesFailure}" IsVisible="{Binding TablesFailure, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <DataGrid ItemsSource="{Binding Tables}" SelectedItem="{Binding SelectedTable}" IsReadOnly="True" AutoGenerateColumns="False"
+                          CanUserSortColumns="False" GridLinesVisibility="Horizontal" MaxHeight="220">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Table" Binding="{Binding Name}" />
+                        <DataGridTextColumn Header="Rows" Binding="{Binding RowsText}" />
+                        <DataGridTextColumn Header="What it keeps" Binding="{Binding CommentText}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <views:SqlTextView Sql="{Binding TablesSql}" />
+
+                <StackPanel Spacing="4" IsVisible="{Binding HasSelectedTable}">
+                    <TextBlock Classes="sectionTitle" Text="{Binding SelectedTableTitle}" />
+                    <ContentControl Content="{Binding TableRead}" IsVisible="{Binding HasTableRead}">
+                        <ContentControl.ContentTemplate>
+                            <DataTemplate DataType="activity:ReadAndItsRows">
+                                <views:ReadAndItsRowsView />
+                            </DataTemplate>
+                        </ContentControl.ContentTemplate>
+                    </ContentControl>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

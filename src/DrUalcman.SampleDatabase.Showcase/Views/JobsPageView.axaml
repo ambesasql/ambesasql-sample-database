@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:activity="using:DrUalcman.SampleDatabase.Showcase.Activity"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.JobsPageView"
+             x:DataType="viewModels:JobsPageViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="8">
+            <TextBlock Classes="pageTitle" Text="Jobs" />
+            <TextBlock Classes="explanation" Text="{Binding NeverByHandText}" />
+            <TextBlock Classes="failure" Text="{Binding NotLicensedText}" IsVisible="{Binding HasNotLicensedJobs}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="sectionTitle" Text="The jobs of the copy" VerticalAlignment="Center" />
+                <Button Content="Read them again" Command="{Binding RefreshJobsCommand}" />
+            </StackPanel>
+            <TextBlock Classes="explanation" Text="Choose a job to see its log and what it does. The last column says what Community does in its place." />
+            <TextBlock Classes="failure" Text="{Binding JobsFailure}" IsVisible="{Binding HasJobsFailure}" />
+            <DataGrid ItemsSource="{Binding Jobs}" SelectedItem="{Binding SelectedJob}" IsReadOnly="True" AutoGenerateColumns="False"
+                      CanUserSortColumns="False" GridLinesVisibility="Horizontal" MaxHeight="360">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Database" Binding="{Binding Database}" />
+                    <DataGridTextColumn Header="Job" Binding="{Binding Name}" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+                    <DataGridTextColumn Header="Next run" Binding="{Binding NextRunText}" />
+                    <DataGridTextColumn Header="Last run" Binding="{Binding LastRunText}" />
+                    <DataGridTextColumn Header="Schedule" Binding="{Binding Schedule}" />
+                    <DataGridTextColumn Header="Instead, in Community" Binding="{Binding WhatCommunityDid}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <views:SqlTextView Sql="{Binding JobsSql}" />
+
+            <StackPanel Spacing="6" IsVisible="{Binding HasSelectedJob}">
+                <TextBlock Classes="sectionTitle" Text="{Binding SelectedJobTitle}" />
+                <TextBlock Classes="explanation" Text="{Binding SelectedJobComment}" />
+                <TextBlock Classes="failure" Text="{Binding SelectedJobLastErrorText}" IsVisible="{Binding HasSelectedJobLastError}" />
+                <TextBlock Classes="explanation" Text="{Binding RunsText}" />
+                <DataGrid ItemsSource="{Binding SelectedJobRuns}" IsReadOnly="True" AutoGenerateColumns="False" CanUserSortColumns="False"
+                          GridLinesVisibility="Horizontal" MaxHeight="260">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Started" Binding="{Binding StartedText}" />
+                        <DataGridTextColumn Header="Took" Binding="{Binding TookText}" />
+                        <DataGridTextColumn Header="Result" Binding="{Binding Result}" />
+                        <DataGridTextColumn Header="Rows" Binding="{Binding RowsText}" />
+                        <DataGridTextColumn Header="Error" Binding="{Binding ErrorText}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <views:SqlTextView Sql="{Binding RunsSql}" />
+                <TextBlock Classes="sectionTitle" Text="What it does: EXPLAIN JOB" />
+                <views:SqlTextView Sql="{Binding ExplainSql}" />
+                <StackPanel Spacing="4" IsVisible="{Binding HasExplainFailure}">
+                    <TextBlock Classes="failure" Text="{Binding ExplainFailure}" />
+                    <TextBlock Classes="explanation" Text="{Binding ExplainFailedText}" />
+                    <views:SqlTextView Sql="{Binding SelectedJobDefinition}" />
+                </StackPanel>
+                <Border Classes="sqlBox" IsVisible="{Binding !HasExplainFailure}" MaxHeight="420">
+                    <ScrollViewer>
+                        <SelectableTextBlock Classes="sql" Text="{Binding ExplainedPlan}" />
+                    </ScrollViewer>
+                </Border>
+            </StackPanel>
+
+            <TextBlock Classes="sectionTitle" Text="Watch TakeStock work" />
+            <TextBlock Classes="explanation" Text="{Binding CountdownText}" />
+            <StackPanel Spacing="6" IsVisible="{Binding HasTakeStock}">
+                <TextBlock Classes="explanation"
+                           Text="The simulator places one order; the stock of its variant in VLC stays as it was until TakeStock runs, and then goes down by the units of the order. Nothing runs the job by hand: you wait for its hour." />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Classes="accent" Content="Place an order and wait for TakeStock" Command="{Binding WatchTakeStockCommand}"
+                            IsEnabled="{Binding CanWatchTakeStock}" />
+                    <Button Content="Stop waiting" Command="{Binding StopWatchingCommand}" IsVisible="{Binding IsWatching}" />
+                </StackPanel>
+                <TextBlock Text="{Binding WatchOrderText}" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding WatchStateText}" TextWrapping="Wrap" FontWeight="SemiBold" />
+            </StackPanel>
+
+            <ContentControl Content="{Binding BetweenDatabasesRead}">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate DataType="viewModels:ReadOnRequestViewModel">
+                        <StackPanel Spacing="4" Margin="0,8,0,8">
+                            <TextBlock Classes="sectionTitle" Text="{Binding Statement.WhatItDoes}" TextWrapping="Wrap" />
+                            <TextBlock Classes="explanation"
+                                       Text="One query reads tables of both databases with database.table: no copy of the data, no link between them." />
+                            <views:SqlTextView Sql="{Binding Statement.Sql}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Classes="accent" Content="Run" Command="{Binding RunCommand}" IsEnabled="{Binding CanRun}" />
+                                <Button Content="Cancel" Command="{Binding CancelCommand}" IsEnabled="{Binding IsRunning}" />
+                                <TextBlock Classes="explanation" VerticalAlignment="Center" Text="{Binding ElapsedText}" />
+                            </StackPanel>
+                            <ContentControl Content="{Binding Result}" IsVisible="{Binding HasResult}">
+                                <ContentControl.ContentTemplate>
+                                    <DataTemplate DataType="activity:ReadAndItsRows">
+                                        <StackPanel Spacing="2">
+                                            <TextBlock Classes="failure" Text="{Binding Outcome.Message}" IsVisible="{Binding !Outcome.Succeeded}" />
+                                            <Border Classes="sqlBox" IsVisible="{Binding HasRows}">
+                                                <SelectableTextBlock Classes="sql" Text="{Binding IndentedRows}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ContentControl.ContentTemplate>
+                            </ContentControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Restaurar una copia: base de ejemplo DrUalcman Judo Enterprises</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/es/import">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/import">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/import">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/import">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/es/"><img src="/images/showcase.svg" alt="" width="36" height="36">Base de ejemplo DrUalcman Judo Enterprises</a>
+        <nav>
+            <a href="/es/">Inicio</a>
+            <a href="/es/community">Community</a>
+            <a href="/es/remanso">Remanso</a>
+            <a href="/es/marea">Marea</a>
+            <a href="/es/pleamar">Pleamar</a>
+            <a href="/es/downloads">Descargas</a>
+            <a href="/es/program">Programa</a>
+            <a href="/es/import#passwords">Contraseñas</a>
+        </nav>
+        <a class="language" href="/import" hreflang="en">English</a>
+    </div>
+</header>
+<main>
+    <h1>Restaurar una copia</h1>
+    <p class="lead">Cada copia vuelve con una sola sentencia, <code>RESTORE DATABASE</code>, dondequiera que funcione AmbesaSQL®: incrustado en una
+        aplicación, en AmbesaSQL® Server o desde AmbesaSQL® Portunus. Descárgala primero desde <a href="/es/downloads">Descargas</a>.</p>
+
+    <h2 id="passwords">Todas las contraseñas de la base de ejemplo</h2>
+    <table>
+        <tr><th>Para</th><th>Contraseña</th><th>Dónde se escribe</th></tr>
+        <tr><td>Conectarse al motor incrustado en una aplicación (también en el programa de ejemplo)</td><td>Ninguna</td><td>El motor incrustado no tiene
+            usuarios: lo abre la aplicación.</td></tr>
+        <tr><td>Conectarse a AmbesaSQL® Server</td><td>La contraseña de <code>dominus</code> que eligiste <strong>tú</strong> al instalar el servidor
+            (<code>AmbesaSql.Server setup</code>)</td><td><code>ambesasql -U dominus</code>, AmbesaSQL® Portunus o el programa de ejemplo. Las copias no traen
+            usuarios: los usuarios son del servidor, no de una base.</td></tr>
+        <tr><td>Leer las tablas cifradas de <code>Store</code> (AmbesaSQL® Pleamar)</td><td><code>DrUalcman-Judo-Sample-2026</code></td>
+            <td><code>USE Store PASSWORD 'DrUalcman-Judo-Sample-2026';</code> o <code>ALTER DATABASE Store OPEN KEY 'DrUalcman-Judo-Sample-2026';</code>, en
+            cada sesión. El programa de ejemplo la pide en <strong>This copy</strong>.</td></tr>
+        <tr><td>Los links de <code>Headquarters</code> a <code>Store</code> (AmbesaSQL® Pleamar)</td><td><code>Judo-Daily-Sales-Link-2026</code> y
+            <code>Judo-Tournament-Entries-Link-2026</code></td><td>No hay que escribirlas: ya están en <code>sql/pleamar/Store.Server.sql</code> y en los
+            links de la copia de <code>Headquarters</code>.</td></tr>
+        <tr><td>Las cuentas de la tienda web (<a href="/es/password"><code>PASSWORD</code></a>)</td><td><code>judo-</code> y el número de la cuenta:
+            <code>judo-3</code></td><td><code>PASSWORD_MATCHES(Secret, 'judo-3', 'PBKDF2')</code>, en todas las ediciones.</td></tr>
+    </table>
+    <div class="note">Estas contraseñas son públicas porque es un ejemplo. En una base de verdad nadie puede recuperar una contraseña perdida: no hay puerta
+        trasera.</div>
+
+    <h2 id="check-the-download">1. Comprueba la descarga</h2>
+    <p>Su SHA-256 tiene que ser el de la página de descargas:</p>
+    <pre><code>Get-FileHash .\DrUalcman-Community-DrUalcman.zip -Algorithm SHA256
+sha256sum DrUalcman-Community-DrUalcman.zip</code></pre>
+    <p>Y AmbesaSQL® comprueba la copia entera sin restaurarla, sin crear ninguna base:</p>
+    <pre><code>RESTORE VERIFYONLY FROM 'C:\Downloads\DrUalcman-Community-DrUalcman.zip';</code></pre>
+
+    <h2 id="embedded-in-an-application">2. Incrustado en una aplicación</h2>
+    <p>Con los paquetes <code>AmbesaSql</code> y <code>AmbesaSql.Disk</code>, las bases van en la carpeta <code>Databases</code> junto a la aplicación:</p>
+    <pre><code>ServiceCollection services = new ServiceCollection();
+services.AddAmbesaSql(options =&gt; options.UseDisk());
+using ServiceProvider provider = services.BuildServiceProvider();
+ISqlExecutor sql = provider.GetRequiredService&lt;ISqlExecutor&gt;();
+
+await sql.ExecuteAsync("RESTORE DATABASE DrUalcman FROM 'C:/Downloads/DrUalcman-Community-DrUalcman.zip'", null);
+await sql.ExecuteAsync("USE DrUalcman; SELECT COUNT(*) AS Orders FROM Orders", null);</code></pre>
+    <p>Una copia de pago necesita su edición en la aplicación: su archivo de licencia, <code>.ambesalic</code>, en la carpeta <code>Configuration</code> junto
+        a la aplicación, antes de que arranque el motor. AmbesaSQL® Developer ejecuta así las copias de AmbesaSQL® Marea y AmbesaSQL® Pleamar.</p>
+
+    <h2 id="in-ambesasql-server">3. En AmbesaSQL® Server</h2>
+    <p>La ruta es de la máquina del servidor: copia antes el zip allí. Después, en la consola:</p>
+    <pre><code>ambesasql -U dominus</code></pre>
+    <pre><code>RESTORE DATABASE DrUalcman FROM '/var/backups/DrUalcman-Community-DrUalcman.zip';</code></pre>
+    <p>Las ediciones de pago tienen dos copias, y se restauran las dos:</p>
+    <pre><code>RESTORE DATABASE Store FROM '/var/backups/DrUalcman-Marea-Store.zip';
+RESTORE DATABASE Warehouse FROM '/var/backups/DrUalcman-Marea-Warehouse.zip';</code></pre>
+    <p>Una copia de pago necesita su edición en el servidor, antes de restaurarla: en la máquina del servidor,
+        <code>AmbesaSql.Server license install &lt;archivo&gt;.ambesalic</code>; o, conectado como <code>dominus</code>,
+        <code>ALTER SYSTEM SET LICENSE = '...'</code>, que vale en el momento para todas sus bases.</p>
+
+    <h2 id="from-ambesasql-portunus-or-the-sample-program">4. Desde AmbesaSQL® Portunus o el programa de ejemplo</h2>
+    <p>Conectado al servidor como <code>dominus</code>, ejecuta el mismo <code>RESTORE DATABASE</code> en una consulta: la ruta sigue siendo de la máquina del
+        servidor.</p>
+    <p>O deja que lo haga <a href="/es/program">el programa de ejemplo</a> del repositorio, con el motor dentro o conectado a AmbesaSQL® Server: como
+        <code>dominus</code>, restaura la copia en el servidor, con la carpeta de los archivos tal como la ve el servidor; la licencia ya tiene que estar en el servidor, como en el punto 3:
+        el programa instala una licencia («Install a license file...» o «Write the license...») solo con el motor dentro. Con <code>Headquarters</code> de AmbesaSQL® Pleamar
+        hace también lo del punto 5 en el segundo servidor.</p>
+
+    <h2 id="ambesasql-pleamar-the-password-and-the-second-server">5. AmbesaSQL® Pleamar: la contraseña y el segundo servidor</h2>
+    <ul>
+        <li>La contraseña de las tablas cifradas de <code>Store</code> es <code>DrUalcman-Judo-Sample-2026</code> (<a href="/es/import#passwords">todas las contraseñas</a>): <code>USE Store PASSWORD '...'</code> o
+            <code>ALTER DATABASE Store OPEN KEY '...'</code>.</li>
+        <li>En el servidor de <code>Store</code>, después de restaurar, ejecuta <code>sql/pleamar/Store.Server.sql</code> del repositorio: da los dos eventos a
+            <code>Headquarters</code> con <code>GRANT ... AT SERVER 'headquarters'</code>.</li>
+        <li><code>Headquarters</code> va sola en un segundo AmbesaSQL® Server, cuyo <code>ServerName</code> es <code>headquarters</code>, restaurada desde
+            <code>DrUalcman-Pleamar-Headquarters.zip</code>. Sus links buscan <code>store-server:7151</code>: ese nombre tiene que llegar al primer servidor
+            (basta una línea en el archivo hosts). Si el certificado del primer servidor es autofirmado, crea otra vez cada link con
+            <code>CERTIFICATE '&lt;su SHA-256&gt;'</code> (<code>DROP EVENT LINK</code> y <code>CREATE EVENT LINK</code>; al borrarlo, el servidor avisa de
+            que no ha podido decírselo a <code>store-server:7151</code> si ese nombre aún no existe, y no pasa nada).</li>
+        <li>Los dos servidores necesitan AmbesaSQL® Pleamar, y una prueba es una por cuenta y máquina: para probar los dos servidores, escríbenos. Con un
+            servidor funciona todo lo demás.</li>
+    </ul>
+
+    <h2 id="in-a-smaller-edition">6. En una edición menor</h2>
+    <ul>
+        <li>AmbesaSQL® Community sin licencia permite una base: las dos copias de una edición de pago necesitan esa edición, o su prueba.</li>
+        <li><code>RESTORE</code> dice, en su mensaje, lo que la edición no ejecutará. Las tareas y el <code>TTL</code> quedan con <code>STATUS</code>
+            <code>'NOT LICENSED'</code> en <code>INFORMATION_SCHEMA.JOBS</code>; los eventos y los links, igual en <code>EVENTS</code> y
+            <code>EVENT_LINKS</code>; un <code>Store</code> cifrado se conserva, pero no se usa.</li>
+        <li>No se pierde nada: al instalar la licencia de la edición, todo empieza solo. Una tarea que debió ejecutarse se ejecuta una vez; cada
+            <code>TTL</code> quita lo que caducó mientras tanto.</li>
+    </ul>
+    <p>Más en la <a href="/es/to/docs/sql">documentación de AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, sus clientes, clubes y productos son inventados; las ciudades y sus coordenadas son reales.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>Base de datos SQL para .NET: SQL estándar, resultados en JSON anidado y nada que configurar.</p>
+<form class="site-search" action="https://ambesasql.com/es/docs/buscar" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Buscar en todo AmbesaSQL®" placeholder="Buscar en AmbesaSQL®…"><button type="submit">Buscar</button></form></div>
+<div class="column"><h2 class="site-footer-title">Producto</h2>
+<ul><li><a href="/es/to/ambesasql/features">Ventajas</a></li><li><a href="/es/to/ambesasql/use-cases">Casos de uso</a></li><li><a href="/es/to/ambesasql/all-features">Todas las funciones</a></li><li><a href="/es/to/ambesasql/performance">Rendimiento</a></li><li><a href="/es/to/ambesasql/under-the-hood">Por dentro</a></li><li><a href="/es/to/demo">Demo en el navegador</a></li><li><a href="/es/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/es/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/es/to/docs/console">Consola ambesasql</a></li><li><a href="/es/to/docs/mcp">Servidor MCP</a></li><li><a href="/es/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/es/to/ambesasql/pricing">Ediciones y precios</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentación</h2>
+<ul><li><a href="/es/to/ambesasql/how-to-use">Cómo se usa</a></li><li><a href="/es/to/docs/recommendations">Recomendaciones</a></li><li><a href="/es/to/docs/developers">Desarrolladores</a></li><li><a href="/es/to/docs/drivers">Drivers</a></li><li><a href="/es/to/docs/examples">Ejemplos</a></li><li><a href="/es/to/docs/sql">Referencia de SQL</a></li><li><a href="/es/to/docs/own-syntax">Sintaxis propia</a></li><li><a href="/es/to/docs/ai-dialect-guide">Guía del dialecto para IA</a></li><li><a href="/es/to/docs/migration">Guías de migración</a></li><li><a href="/es/to/converter">Conversor de SQL</a></li><li><a href="/es/to/specifications">Especificaciones</a></li><li><a href="/es/to/docs/troubleshooting">Solución de problemas</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Empresa</h2>
+<ul><li><a href="/es/to/ambesasql/about">Quiénes somos</a></li><li><a href="/es/to/ambesasql/partners">Partners</a></li><li><a href="/es/to/ambesasql/support">Soporte</a></li><li><a href="/es/to/ambesasql/contact">Contacto</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Aviso legal</a></li><li><a href="/es/to/ambesasql/eula">EULA</a></li><li><a href="/es/to/ambesasql/privacy">Política de privacidad</a></li><li><a href="/es/to/ambesasql/cookies">Política de cookies</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. Todos los derechos reservados.</p><p>AmbesaSQL® es una marca registrada de Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:statements="using:DrUalcman.SampleDatabase.Showcase.Statements"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.RowExpiryPageView"
+             x:DataType="viewModels:RowExpiryPageViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="8">
+            <TextBlock Classes="pageTitle" Text="Row expiry" />
+            <TextBlock Classes="explanation" Text="{Binding WhatExpiryDoesText}" />
+            <TextBlock Classes="failure" Text="{Binding NotLicensedText}" IsVisible="{Binding HasNotLicensedExpiries}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="sectionTitle" Text="The tables whose rows expire" VerticalAlignment="Center" />
+                <Button Content="Read them again" Command="{Binding ReadAgainCommand}" />
+            </StackPanel>
+            <TextBlock Classes="explanation" Text="Choose a table to see its passes. The last column says what Remanso does in its place." />
+            <TextBlock Classes="failure" Text="{Binding TablesFailure}" IsVisible="{Binding TablesFailure, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <DataGrid ItemsSource="{Binding Tables}" SelectedItem="{Binding SelectedTable}" IsReadOnly="True" AutoGenerateColumns="False"
+                      CanUserSortColumns="False" GridLinesVisibility="Horizontal" MaxHeight="260">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Database" Binding="{Binding Database}" />
+                    <DataGridTextColumn Header="Table" Binding="{Binding Table}" />
+                    <DataGridTextColumn Header="Rows now" Binding="{Binding RowsText}" />
+                    <DataGridTextColumn Header="Column" Binding="{Binding Column}" />
+                    <DataGridTextColumn Header="After" Binding="{Binding After}" />
+                    <DataGridTextColumn Header="Then" Binding="{Binding WhatHappensText}" />
+                    <DataGridTextColumn Header="Rows in the archive" Binding="{Binding RowsOfTheTargetText}" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+                    <DataGridTextColumn Header="Next pass" Binding="{Binding NextPassText}" />
+                    <DataGridTextColumn Header="Last pass" Binding="{Binding LastPassText}" />
+                    <DataGridTextColumn Header="Instead, in Remanso" Binding="{Binding InsteadInRemanso}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <ItemsControl ItemsSource="{Binding TableStatements}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="statements:ShownStatement">
+                        <views:SqlTextView Sql="{Binding Sql}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <StackPanel Spacing="6" IsVisible="{Binding HasSelectedTable}">
+                <TextBlock Classes="sectionTitle" Text="{Binding SelectedTableTitle}" />
+                <TextBlock Classes="explanation" Text="{Binding PassesText}" />
+                <DataGrid ItemsSource="{Binding SelectedTablePasses}" IsReadOnly="True" AutoGenerateColumns="False" CanUserSortColumns="False"
+                          GridLinesVisibility="Horizontal" MaxHeight="260">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Started" Binding="{Binding StartedText}" />
+                        <DataGridTextColumn Header="Took" Binding="{Binding TookText}" />
+                        <DataGridTextColumn Header="Result" Binding="{Binding Result}" />
+                        <DataGridTextColumn Header="Rows" Binding="{Binding RowsText}" />
+                        <DataGridTextColumn Header="Skipped" Binding="{Binding SkippedRowsText}" />
+                        <DataGridTextColumn Header="Error" Binding="{Binding ErrorText}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <views:SqlTextView Sql="{Binding PassesSql}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

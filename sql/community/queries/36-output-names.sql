@@ -1,0 +1,2 @@
+-- Output names (NAMES): a result in another convention than camelCase.
+SELECT OrderNumber, PlacedAt, Customer.FirstName AS CustomerFirstName FROM Orders WHERE OrderNumber = 1043 NAMES SNAKE_CASE_LOWER;

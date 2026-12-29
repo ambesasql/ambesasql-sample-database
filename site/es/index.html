@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Base de ejemplo DrUalcman Judo Enterprises · AmbesaSQL®</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/es/">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/es/"><img src="/images/showcase.svg" alt="" width="36" height="36">Base de ejemplo DrUalcman Judo Enterprises</a>
+        <nav>
+            <a href="/es/" aria-current="page">Inicio</a>
+            <a href="/es/community">Community</a>
+            <a href="/es/remanso">Remanso</a>
+            <a href="/es/marea">Marea</a>
+            <a href="/es/pleamar">Pleamar</a>
+            <a href="/es/downloads">Descargas</a>
+            <a href="/es/program">Programa</a>
+            <a href="/es/import#passwords">Contraseñas</a>
+        </nav>
+        <a class="language" href="/" hreflang="en">English</a>
+    </div>
+</header>
+<main>
+    <h1>Una empresa entera, inventada, para probar todo lo que hace AmbesaSQL®</h1>
+    <p class="lead">DrUalcman Judo Enterprises, una empresa ficticia, vende material de judo por internet, en 24 tiendas y a clubes de toda Europa: judoguis por
+        talla y gramaje, cinturones, tatamis, protecciones y material de arbitraje. También patrocina torneos, con inscripciones por categoría de peso y
+        edad. Su base de datos tiene más de 400.000 filas de datos que parecen reales, en una copia para cada edición de AmbesaSQL®. Restáurala y cada
+        función tiene datos con los que trabajar.</p>
+
+    <h2 id="one-copy-for-each-edition">Una copia para cada edición</h2>
+    <p>Cada copia tiene todo lo de la edición anterior y añade lo que desbloquea la suya. Cada una se construye con su propia edición, así que todo lo que
+        lleva cabe en ella y funciona sin un solo aviso.</p>
+    <table>
+        <thead>
+        <tr><th>Edición</th><th>Bases de datos</th><th>Qué añade</th><th>Licencia</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><a href="/es/community">AmbesaSQL® Community</a></td><td><code>DrUalcman</code></td>
+            <td>Todo lo gratuito: <code>PASSWORD</code>, triggers, <code>NOTIFY</code> y <code>LISTEN</code>, vistas y vistas materializadas, funciones y
+                procedimientos, índices, búsqueda de texto completo, JSON, listas, vectores y geografía, todo en una base</td>
+            <td>Ninguna</td></tr>
+        <tr><td><a href="/es/remanso">AmbesaSQL® Remanso</a></td><td><code>Store</code> y <code>Warehouse</code></td>
+            <td>Consultas entre las dos bases (<code>base.tabla</code>) y tareas programadas (<code>CREATE JOB</code>)</td>
+            <td>Prueba de 180 días</td></tr>
+        <tr><td><a href="/es/marea">AmbesaSQL® Marea</a></td><td><code>Store</code> y <code>Warehouse</code></td>
+            <td>Caducidad de filas (<code>TTL</code>) y eventos entre las dos bases</td>
+            <td>Prueba de 90 días</td></tr>
+        <tr><td><a href="/es/pleamar">AmbesaSQL® Pleamar</a></td><td><code>Store</code> y <code>Warehouse</code>, y <code>Headquarters</code> en un segundo servidor</td>
+            <td>Cifrado y eventos desde otro servidor</td>
+            <td>Prueba de 30 días</td></tr>
+        </tbody>
+    </table>
+    <p>AmbesaSQL® Developer no tiene copia propia: ejecuta la copia de AmbesaSQL® Marea y el cifrado de AmbesaSQL® Pleamar, incrustada en una
+        aplicación.</p>
+
+    <h2 id="the-model">El modelo</h2>
+    <figure>
+        <img src="/model.svg" alt="Las tablas de Store, Warehouse y Headquarters, agrupadas por lo que guardan, y los eventos entre ellas" width="1000" height="620">
+        <figcaption>Store guarda la tienda, el catálogo, los torneos y las personas; Warehouse, el stock y los envíos; Headquarters, en un segundo servidor,
+            lo que Store le envía. En AmbesaSQL® Community, Store y Warehouse son una sola base.</figcaption>
+    </figure>
+
+    <h2 id="walk-through-a-feature">Recorre una función</h2>
+    <p>Cada recorrido va paso a paso en la consola <code>ambesasql</code>, sobre la copia restaurada.</p>
+    <div class="cards">
+        <div class="card"><h3 id="password"><a href="/es/password">PASSWORD</a></h3><p>Las contraseñas de las cuentas, nunca en claro, comprobadas con <code>PASSWORD_MATCHES</code>.</p></div>
+        <div class="card"><h3 id="triggers"><a href="/es/triggers">Triggers</a></h3><p>Las reglas que un <code>CHECK</code> no puede escribir, y el trabajo que sigue a una venta.</p></div>
+        <div class="card"><h3 id="notifications"><a href="/es/notifications">Avisos</a></h3><p><code>NOTIFY</code> y <code>LISTEN</code>: un pedido nuevo, una reseña marcada, stock que se acaba.</p></div>
+        <div class="card"><h3 id="jobs"><a href="/es/jobs">Tareas</a></h3><p>El cierre mensual, la reposición de cada mañana y las copias de cada noche.</p></div>
+        <div class="card"><h3 id="events"><a href="/es/events">Eventos</a></h3><p>Un pedido que va de Store a Warehouse y vuelve enviado.</p></div>
+        <div class="card"><h3 id="encryption"><a href="/es/encryption">Cifrado</a></h3><p>Nóminas y reconocimientos médicos cifrados junto a tablas que lee cualquiera.</p></div>
+    </div>
+
+    <h2 id="the-sample-program">El programa de ejemplo</h2>
+    <p>Para verlo trabajar sin escribir nada, el repositorio trae un programa de escritorio que restaura la copia descargada, sabe qué copia es y enseña lo
+        que trae: avisos, tareas, eventos y tablas cifradas, cada acción con el SQL que ejecuta. Funciona con el motor dentro o contra AmbesaSQL® Server.
+        Ve <a href="/es/program">El programa de ejemplo</a>.</p>
+
+    <h2 id="read-more">Para saber más</h2>
+    <p>El modelo, tabla por tabla, está en <code>MODEL.md</code> del repositorio, y el SQL de AmbesaSQL® en su
+        <a href="/es/to/docs/sql">documentación</a>. Para conseguir una copia, ve a <a href="/es/downloads">Descargas</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, sus clientes, clubes y productos son inventados; las ciudades y sus coordenadas son reales.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>Base de datos SQL para .NET: SQL estándar, resultados en JSON anidado y nada que configurar.</p>
+<form class="site-search" action="https://ambesasql.com/es/docs/buscar" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Buscar en todo AmbesaSQL®" placeholder="Buscar en AmbesaSQL®…"><button type="submit">Buscar</button></form></div>
+<div class="column"><h2 class="site-footer-title">Producto</h2>
+<ul><li><a href="/es/to/ambesasql/features">Ventajas</a></li><li><a href="/es/to/ambesasql/use-cases">Casos de uso</a></li><li><a href="/es/to/ambesasql/all-features">Todas las funciones</a></li><li><a href="/es/to/ambesasql/performance">Rendimiento</a></li><li><a href="/es/to/ambesasql/under-the-hood">Por dentro</a></li><li><a href="/es/to/demo">Demo en el navegador</a></li><li><a href="/es/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/es/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/es/to/docs/console">Consola ambesasql</a></li><li><a href="/es/to/docs/mcp">Servidor MCP</a></li><li><a href="/es/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/es/to/ambesasql/pricing">Ediciones y precios</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentación</h2>
+<ul><li><a href="/es/to/ambesasql/how-to-use">Cómo se usa</a></li><li><a href="/es/to/docs/recommendations">Recomendaciones</a></li><li><a href="/es/to/docs/developers">Desarrolladores</a></li><li><a href="/es/to/docs/drivers">Drivers</a></li><li><a href="/es/to/docs/examples">Ejemplos</a></li><li><a href="/es/to/docs/sql">Referencia de SQL</a></li><li><a href="/es/to/docs/own-syntax">Sintaxis propia</a></li><li><a href="/es/to/docs/ai-dialect-guide">Guía del dialecto para IA</a></li><li><a href="/es/to/docs/migration">Guías de migración</a></li><li><a href="/es/to/converter">Conversor de SQL</a></li><li><a href="/es/to/specifications">Especificaciones</a></li><li><a href="/es/to/docs/troubleshooting">Solución de problemas</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Empresa</h2>
+<ul><li><a href="/es/to/ambesasql/about">Quiénes somos</a></li><li><a href="/es/to/ambesasql/partners">Partners</a></li><li><a href="/es/to/ambesasql/support">Soporte</a></li><li><a href="/es/to/ambesasql/contact">Contacto</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Aviso legal</a></li><li><a href="/es/to/ambesasql/eula">EULA</a></li><li><a href="/es/to/ambesasql/privacy">Política de privacidad</a></li><li><a href="/es/to/ambesasql/cookies">Política de cookies</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. Todos los derechos reservados.</p><p>AmbesaSQL® es una marca registrada de Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

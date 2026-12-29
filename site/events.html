@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events, step by step: DrUalcman Judo Enterprises sample database</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/events">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/events">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/events">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/events">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/"><img src="/images/showcase.svg" alt="" width="36" height="36">DrUalcman Judo Enterprises sample database</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/community">Community</a>
+            <a href="/remanso">Remanso</a>
+            <a href="/marea">Marea</a>
+            <a href="/pleamar">Pleamar</a>
+            <a href="/downloads">Downloads</a>
+            <a href="/program">Program</a>
+            <a href="/import#passwords">Passwords</a>
+        </nav>
+        <a class="language" href="/es/events" hreflang="es">Español</a>
+    </div>
+</header>
+<main>
+    <h1>Events, step by step</h1>
+    <p class="lead">An order placed in <code>Store</code> reserves its stock in <code>Warehouse</code>, and the parcel that leaves <code>Warehouse</code>
+        marks it as shipped in <code>Store</code>. Each database only says what happened; the other decides what to do with it. In AmbesaSQL® Marea and
+        AmbesaSQL® Pleamar; between two servers (<a href="/events#two-servers">point 6</a>), only AmbesaSQL® Pleamar.</p>
+
+    <h2 id="two-consoles">1. Two consoles</h2>
+    <pre><code>ambesasql -d Store -U dominus</code></pre>
+    <p>In the first one, listen to the event as an application would:</p>
+    <pre><code>LISTEN EVENT OrderPlaced;</code></pre>
+
+    <h2 id="an-order-in-store">2. An order in Store</h2>
+    <p>In the second console:</p>
+    <pre><code>USE Store;
+INSERT INTO Orders {"Customer": 5, "Channel": "online", "PlacedAt": "2026-11-30 12:00:00+01:00",
+                    "Lines": [{"Variant": 12, "Quantity": 1, "UnitPrice": 89.90}]}
+RETURNING OrderNumber;</code></pre>
+    <p>The first console receives <code>OrderPlaced</code> with its rows in JSON: the order number and the Sku and quantity of each line.</p>
+
+    <h2 id="the-reservation-in-warehouse">3. The reservation in Warehouse</h2>
+    <p>The link <code>ReserveStock</code> of <code>Warehouse</code> received the same event and reserved the units:</p>
+    <pre><code>USE Warehouse;
+SELECT OrderNumber, StockItem.Sku AS Sku, Quantity, ReservedAt, Released
+FROM StockReservations
+ORDER BY Id DESC
+FETCH FIRST 5 ROWS ONLY;</code></pre>
+
+    <h2 id="the-parcel-leaves">4. The parcel leaves</h2>
+    <pre><code>INSERT INTO Shipments (OrderNumber, Warehouse, Carrier, TrackingNumber, ShippedAt, Destination)
+VALUES ((SELECT MAX(OrderNumber) FROM Store.Orders), 1, 'Rapidex', 'RPX-EXAMPLE-0001', CURRENT_TIMESTAMP, ST_Point(-0.3763, 39.4699));</code></pre>
+    <p><code>OrderShipped</code> goes back to <code>Store</code>, whose link <code>MarkShipped</code> changes the status and opens the survey:</p>
+    <pre><code>USE Store;
+SELECT o.OrderNumber, o.Status, s.SentAt AS SurveySentAt
+FROM Orders o LEFT JOIN Surveys s ON s.SalesOrder = o.Id
+ORDER BY o.Id DESC
+FETCH FIRST 1 ROW ONLY;</code></pre>
+
+    <h2 id="what-happened-in-the-log">5. What happened, in the log</h2>
+    <pre><code>SELECT LOGGED_AT, ACTION, EVENT_NAME, SOURCE_DATABASE, LINK_NAME, TARGET_DATABASE, HOPS, ERROR
+FROM INFORMATION_SCHEMA.EVENT_LOG
+ORDER BY LOGGED_AT DESC
+FETCH FIRST 10 ROWS ONLY;</code></pre>
+    <p>Each database logs what it sent and what it received and did; a logic that failed says <code>FAILED</code> and why.</p>
+
+    <h2 id="two-servers">6. Between two servers, with AmbesaSQL® Pleamar</h2>
+    <p>Only AmbesaSQL® Pleamar sends events to another server. In the copy of Pleamar, <code>Store</code> runs on one AmbesaSQL® Server and
+        <code>Headquarters</code> on another one, and <code>Headquarters</code> receives two events of <code>Store</code>: the sales of each day and
+        the entries of each tournament. The server of <code>Store</code> gives each event to <code>Headquarters</code> with <code>GRANT</code>; a link
+        of <code>Headquarters</code> connects to it and subscribes, and from then on the server of <code>Store</code> keeps each event for it until
+        the link takes it, even while the other server is stopped. The server of <code>Store</code> never connects to the other one.</p>
+
+    <h3 id="the-two-servers">The two servers</h3>
+    <p>Both need the license of AmbesaSQL® Pleamar. Each one has a name, <code>ServerName</code> in its <code>Configuration/ambesasql-server.json</code>
+        (by default, the name of the machine), and the server of <code>Store</code> has to listen where the other one reaches it
+        (<code>ListenAddress</code>: by default only <code>localhost</code>):</p>
+    <pre><code>{ "ServerName": "store-server", "ListenAddress": "0.0.0.0", "Port": 7151 }</code></pre>
+    <pre><code>{ "ServerName": "headquarters", "Port": 7151 }</code></pre>
+    <p>The first is the server of <code>Store</code>, the second the one of <code>Headquarters</code>. Restart each server after changing it.</p>
+
+    <h3 id="on-the-server-of-store-the-event-and-who-may-receive-it">On the server of Store: the event, and who may receive it</h3>
+    <p>The event says what is sent, and a trigger or a job sends it. Both come in the copy:</p>
+    <pre><code>CREATE EVENT EntryConfirmed (@id NUMBER:0) AS
+SELECT t.Name AS TournamentName, c.Code AS Category, COUNT(*) AS Entries, COUNT(DISTINCT e.Club.Id) AS Clubs
+FROM TournamentEntries e
+JOIN Tournaments t ON t.Id = e.Tournament.Id
+JOIN WeightCategories c ON c.Id = e.Category.Id
+WHERE e.Tournament.Id = (SELECT Tournament.Id FROM TournamentEntries WHERE Id = @id)
+  AND e.Category.Id = (SELECT Category.Id FROM TournamentEntries WHERE Id = @id)
+GROUP BY t.Name, c.Code;
+
+CREATE TRIGGER TournamentEntries_send_confirmed
+    AFTER INSERT ON TournamentEntries
+    FOR EACH ROW
+    SEND EVENT EntryConfirmed (NEW.Id);
+
+CREATE JOB CloseDailySales
+SCHEDULE EVERY INTERVAL '1' DAY STARTS TIMESTAMP '2024-01-02 00:30:00'
+SEND EVENT DailySalesClosed (CURRENT_DATE - INTERVAL '1' DAY);</code></pre>
+    <p>What the copy cannot bring is the permission, because it belongs to the server: after restoring, as <code>dominus</code> or the owner of
+        <code>Store</code>, give each event to the database <code>Headquarters</code> of the server named <code>headquarters</code>, with the key its
+        link will bring and the channel where the alerts of its queue are heard. It is <code>sql/pleamar/Store.Server.sql</code> of the repository:</p>
+    <pre><code>USE Store;
+GRANT SELECT ON EVENT DailySalesClosed TO DATABASE Headquarters AT SERVER 'headquarters'
+    PASSWORD 'Judo-Daily-Sales-Link-2026' ALERT NOTIFY event_alerts;
+GRANT SELECT ON EVENT EntryConfirmed TO DATABASE Headquarters AT SERVER 'headquarters'
+    PASSWORD 'Judo-Tournament-Entries-Link-2026' ALERT NOTIFY event_alerts;</code></pre>
+
+    <h3 id="on-the-server-of-headquarters-the-links">On the server of Headquarters: the links</h3>
+    <p>Each link says where the event is (server, database and event), brings the same key and does its logic with each event: <code>@data</code>
+        holds the rows of the event in JSON. They come in the copy, looking for <code>store-server:7151</code>:</p>
+    <pre><code>CREATE EVENT LINK ReceiveEntries
+FROM 'store-server:7151' DATABASE Store EVENT EntryConfirmed
+PASSWORD 'Judo-Tournament-Entries-Link-2026' ALERT NOTIFY event_alerts
+AS MERGE INTO TournamentEntrySummaries t
+   USING (SELECT j.TournamentName, j.Category, j.Entries, j.Clubs
+          FROM JSON_TABLE(@data, '$[*]' COLUMNS (
+              TournamentName TEXT PATH '$.tournamentName',
+              Category TEXT PATH '$.category',
+              Entries NUMBER:0 PATH '$.entries',
+              Clubs NUMBER:0 PATH '$.clubs')) AS j) AS s
+   ON t.TournamentName = s.TournamentName AND t.Category = s.Category
+   WHEN MATCHED THEN UPDATE SET Entries = s.Entries, Clubs = s.Clubs, UpdatedAt = CURRENT_TIMESTAMP
+   WHEN NOT MATCHED THEN INSERT (TournamentName, Category, Entries, Clubs, UpdatedAt)
+       VALUES (s.TournamentName, s.Category, s.Entries, s.Clubs, CURRENT_TIMESTAMP);</code></pre>
+    <p><code>ReceiveDailySales</code> does the same with <code>DailySalesClosed</code> and <code>DailySales</code> (<code>sql/pleamar/Headquarters.Automation.sql</code>).
+        That name, <code>store-server</code>, has to reach the server of <code>Store</code>: a line in the hosts file is enough. Or create each link again
+        with the address the server of <code>Headquarters</code> reaches; and, if the certificate of the server of <code>Store</code> is self-signed,
+        with its SHA-256, which <code>setup</code> showed when it made it:</p>
+    <pre><code>USE Headquarters;
+DROP EVENT LINK IF EXISTS ReceiveEntries;
+CREATE EVENT LINK ReceiveEntries
+FROM '192.168.1.20:7151' CERTIFICATE '&lt;SHA-256 of the certificate of the server of Store&gt;' DATABASE Store EVENT EntryConfirmed
+PASSWORD 'Judo-Tournament-Entries-Link-2026' ALERT NOTIFY event_alerts
+AS MERGE INTO TournamentEntrySummaries t ...;</code></pre>
+
+    <h3 id="see-it-work">See it work</h3>
+    <p>On the server of <code>Headquarters</code>, each link says whether it is subscribed: <code>CONNECTED</code>; <code>REFUSED</code> when the
+        <code>GRANT</code> is missing, its key is another or the <code>ServerName</code> is not the one of the <code>GRANT</code>; <code>NO SERVER</code>
+        while it does not reach the other server.</p>
+    <pre><code>USE Headquarters;
+SELECT LINK_NAME, SOURCE_SERVER, SOURCE_DATABASE, SOURCE_EVENT, STATUS, RECEIVED FROM INFORMATION_SCHEMA.EVENT_LINKS;</code></pre>
+    <p>In a console of each server, listen to the alerts of the queues, as an application would (in <code>Store</code>, with its password, which
+        <code>LISTEN</code> asks for):</p>
+    <pre><code>USE Store PASSWORD 'DrUalcman-Judo-Sample-2026';
+LISTEN event_alerts;</code></pre>
+    <pre><code>USE Headquarters;
+LISTEN event_alerts;</code></pre>
+    <p>On the server of <code>Store</code>, send the sales of a day without waiting for the job:</p>
+    <pre><code>USE Store PASSWORD 'DrUalcman-Judo-Sample-2026';
+SEND EVENT DailySalesClosed (DATE '2026-11-30');</code></pre>
+    <p>In a moment, they are in <code>Headquarters</code>, on the other server:</p>
+    <pre><code>USE Headquarters;
+SELECT SalesDay, Shop, Channel, Orders, Sales, ReceivedAt FROM DailySales WHERE SalesDay = DATE '2026-11-30';</code></pre>
+    <p>Any new entry in <code>TournamentEntries</code> does the same with <code>TournamentEntrySummaries</code>. The log of point 5 tells it on each
+        server: <code>Store</code> what it sent, and <code>Headquarters</code> what it received and did. <a href="/program">The sample program</a>
+        does all of this from its screen <strong>Headquarters</strong>, with the SQL of each step. More in the
+        <a href="/to/docs/sql">documentation of AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, its customers, clubs and products are invented; the cities and their coordinates are real.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>SQL database for .NET: standard SQL, nested JSON results and nothing to configure.</p>
+<form class="site-search" action="https://ambesasql.com/docs/search" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Search all of AmbesaSQL®" placeholder="Search AmbesaSQL®…"><button type="submit">Search</button></form></div>
+<div class="column"><h2 class="site-footer-title">Product</h2>
+<ul><li><a href="/to/ambesasql/features">Features</a></li><li><a href="/to/ambesasql/use-cases">Use cases</a></li><li><a href="/to/ambesasql/all-features">All features</a></li><li><a href="/to/ambesasql/performance">Performance</a></li><li><a href="/to/ambesasql/under-the-hood">Under the hood</a></li><li><a href="/to/demo">Demo in the browser</a></li><li><a href="/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/to/docs/console">ambesasql console</a></li><li><a href="/to/docs/mcp">MCP server</a></li><li><a href="/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/to/ambesasql/pricing">Editions and pricing</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentation</h2>
+<ul><li><a href="/to/ambesasql/how-to-use">How to use</a></li><li><a href="/to/docs/recommendations">Recommendations</a></li><li><a href="/to/docs/developers">Developers</a></li><li><a href="/to/docs/drivers">Drivers</a></li><li><a href="/to/docs/examples">Examples</a></li><li><a href="/to/docs/sql">SQL reference</a></li><li><a href="/to/docs/own-syntax">Own syntax</a></li><li><a href="/to/docs/ai-dialect-guide">Dialect guide for AI</a></li><li><a href="/to/docs/migration">Migration guides</a></li><li><a href="/to/converter">SQL converter</a></li><li><a href="/to/specifications">Specifications</a></li><li><a href="/to/docs/troubleshooting">Troubleshooting</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Company</h2>
+<ul><li><a href="/to/ambesasql/about">About us</a></li><li><a href="/to/ambesasql/partners">Partners</a></li><li><a href="/to/ambesasql/support">Support</a></li><li><a href="/to/ambesasql/contact">Contact</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Legal notice</a></li><li><a href="/to/ambesasql/eula">EULA</a></li><li><a href="/to/ambesasql/privacy">Privacy policy</a></li><li><a href="/to/ambesasql/cookies">Cookie policy</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. All rights reserved.</p><p>AmbesaSQL® is a registered trademark of Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

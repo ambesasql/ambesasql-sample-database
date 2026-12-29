@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>El programa de ejemplo: base de ejemplo DrUalcman Judo Enterprises</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/es/program">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/program">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/program">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/program">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/es/"><img src="/images/showcase.svg" alt="" width="36" height="36">Base de ejemplo DrUalcman Judo Enterprises</a>
+        <nav>
+            <a href="/es/">Inicio</a>
+            <a href="/es/community">Community</a>
+            <a href="/es/remanso">Remanso</a>
+            <a href="/es/marea">Marea</a>
+            <a href="/es/pleamar">Pleamar</a>
+            <a href="/es/downloads">Descargas</a>
+            <a href="/es/program" aria-current="page">Programa</a>
+            <a href="/es/import#passwords">Contraseñas</a>
+        </nav>
+        <a class="language" href="/program" hreflang="en">English</a>
+    </div>
+</header>
+<main>
+    <h1>El programa de ejemplo</h1>
+    <p class="lead">Un pequeño programa de escritorio, en el mismo repositorio, que restaura la copia que descargaste, sabe qué copia es y enseña lo que trae
+        mientras AmbesaSQL® trabaja: avisos que llegan, tareas que se ejecutan, eventos que van de una base a la otra y vuelven, tablas cifradas que se abren
+        con su contraseña. No es un gestor: lee, simula algo de actividad y enseña, junto a cada acción, el SQL que ejecuta, listo para copiar.</p>
+
+    <h2 id="run-it">Arrancarlo</h2>
+    <p>Necesita el SDK de .NET 11 y funciona en Windows, Linux y macOS (está hecho con Avalonia). Está en inglés, como los ejemplos para programadores.
+        Clona el repositorio y arráncalo:</p>
+    <pre><code>git clone https://github.com/ambesasql/ambesasql-sample-database.git
+cd ambesasql-sample-database
+dotnet run --project src/DrUalcman.SampleDatabase.Showcase</code></pre>
+    <p>No descarga nada: descarga antes la copia desde <a href="/es/downloads">Descargas</a> y deja los <code>.zip</code> tal como llegan. AmbesaSQL®
+        Community no necesita licencia; las copias de AmbesaSQL® Remanso, AmbesaSQL® Marea y AmbesaSQL® Pleamar necesitan su edición, y basta su prueba.</p>
+
+    <figure>
+        <img src="/images/program/start.png" alt="La página de arranque del programa: usar el motor dentro del programa, en disco o en memoria, o conectar a AmbesaSQL® Server" width="1280" height="860">
+        <figcaption>La página de arranque: el motor dentro del programa, o AmbesaSQL® Server.</figcaption>
+    </figure>
+
+    <h2 id="two-ways-to-run-ambesasql">Dos formas de ejecutar AmbesaSQL®</h2>
+    <table>
+        <thead><tr><th>Modo</th><th>Qué hace</th></tr></thead>
+        <tbody>
+        <tr><td>«Use the engine in this program»</td>
+            <td>AmbesaSQL® corre dentro del programa, como en cualquier aplicación con el motor incrustado. <strong>En disco</strong>, las bases van a una
+                carpeta de tus datos de usuario, con <code>RESTORE DATABASE ... LOCATION</code>, y siguen ahí la próxima vez que abras el programa.
+                <strong>En memoria</strong>, nada de la copia se escribe en tu disco, y se pierde al cerrar el programa. Las tareas, la caducidad de filas y
+                los eventos solo corren mientras el programa está abierto.</td></tr>
+        <tr><td>«Connect to AmbesaSQL® Server»</td>
+            <td>Las mismas pantallas, contra un servidor. Como <code>dominus</code>, el programa restaura allí la copia, con la carpeta de los archivos tal
+                como la ve el servidor; cualquier otro usuario ve la copia ya restaurada, como la deja la <a href="/es/import">guía de importación</a>. Si el
+                servidor usa su propio certificado, el programa enseña su huella SHA-256 y pregunta antes de confiar en él. La contraseña, la de <code>dominus</code> o la de tu usuario en ese servidor (<a href="/es/import#passwords">todas las contraseñas</a>), se pregunta cada vez
+                y nunca se guarda.</td></tr>
+        </tbody>
+    </table>
+    <p>La barra de abajo enseña siempre la licencia que corre. Con el motor dentro del programa, <strong>«Install a license file...»</strong> instala un
+        <code>.ambesalic</code>, y <strong>«Write the license...»</strong> acepta la licencia tal como llegó (o la sentencia entera), las dos con
+        <code>ALTER SYSTEM SET LICENSE = @license</code>: vale en el momento, sin reiniciar. Contra un servidor, el programa no instala ninguna licencia: ya
+        tiene que estar en el servidor (<a href="/es/import">guía de importación</a>, punto 3), y la barra dice cómo se instala
+        allí.</p>
+
+    <h2 id="what-it-shows-with-each-copy">Qué enseña con cada copia</h2>
+    <p>El programa reconoce la copia por su catálogo, sin marca propia: una clave de cifrado en <code>Store</code> es AmbesaSQL® Pleamar; eventos,
+        AmbesaSQL® Marea; tareas, AmbesaSQL® Remanso; y <code>DrUalcman</code>, AmbesaSQL® Community. Si la licencia que corre es menor que la copia, dice lo
+        que no corre, con la prueba de la edición que lo desbloquea.</p>
+    <table>
+        <thead><tr><th>Pantalla</th><th>Desde</th><th>Qué enseña</th></tr></thead>
+        <tbody>
+        <tr><td>«This copy»</td><td>Toda copia</td><td>Qué copia es y cómo se supo, la licencia que corre, cada base con sus tablas, archivos y tamaño, y cómo
+            cambia el trabajo entre las bases de una edición a la siguiente</td></tr>
+        <tr><td>«Live activity»</td><td>AmbesaSQL® Community</td><td><code>LISTEN</code> en su propia sesión, un simulador de pedidos y lo que significa cada
+            aviso, leído por su clave</td></tr>
+        <tr><td>«A few reads»</td><td>AmbesaSQL® Community</td><td>Una vista materializada con su <code>REFRESH</code>, lo más vendido y las valoraciones, con
+            «Cancel»</td></tr>
+        <tr><td>«Jobs»</td><td>AmbesaSQL® Remanso</td><td>Las tareas con su registro y <code>EXPLAIN JOB</code>, un pedido que <code>TakeStock</code> descuenta
+            a su hora y una lectura entre las dos bases</td></tr>
+        <tr><td>«Events»</td><td>AmbesaSQL® Marea</td><td>Los eventos con sus links y los dos registros, y un pedido que va a <code>Warehouse</code> y vuelve
+            enviado</td></tr>
+        <tr><td>«Row expiry»</td><td>AmbesaSQL® Marea</td><td>Las tablas con <code>TTL</code>, su archivo y cada pasada</td></tr>
+        <tr><td>«Encrypted tables»</td><td>AmbesaSQL® Pleamar</td><td>Las cuatro tablas cifradas: el error del motor sin la contraseña y sus filas con
+            ella</td></tr>
+        <tr><td>«Headquarters»</td><td>AmbesaSQL® Pleamar, en un servidor</td><td><code>Headquarters</code> en un segundo servidor: restaurarla, darle los
+            eventos, crear sus links otra vez y seguir una inscripción a un torneo hasta que llega su resumen</td></tr>
+        <tr><td>«Restore a copy»</td><td>Toda copia</td><td>La copia restaurada ahora y los archivos que restaurar, con el SQL que se va a ejecutar</td></tr>
+        </tbody>
+    </table>
+    <p>A la derecha, <strong>«What ran, newest first»</strong> guarda cada sentencia que ejecutó el programa, tal como se ejecutó, con lo que contestó el
+        motor y lo que tardó.</p>
+
+    <h2 id="the-screens">Las pantallas</h2>
+    <p>Sacadas del programa con la copia pequeña de AmbesaSQL® Pleamar; las copias que se descargan tienen muchas más filas.</p>
+
+    <h3 id="restore-a-copy">«Restore a copy»</h3>
+    <p>Elige los <code>.zip</code> de la copia, juntos o de uno en uno. Antes de restaurar, enseña cada <code>RESTORE DATABASE</code> que va a ejecutar;
+        mientras restaura, la base que restaura, el tiempo y «Cancel», que no empieza la base siguiente. Cada aviso del motor se enseña tal como llega: una
+        copia de pago con una licencia menor se restaura hasta donde deja la edición.</p>
+    <figure>
+        <img src="/images/program/restore-a-copy.png" alt="«Restore a copy», con los dos archivos de AmbesaSQL® Pleamar elegidos y el RESTORE DATABASE de cada uno" width="1280" height="860">
+    </figure>
+
+    <h3 id="this-copy">«This copy»</h3>
+    <p>La pantalla principal, la que se abre cuando se reconoce una copia. Termina con las consultas del catálogo que la llenan, listas para copiar.</p>
+    <figure>
+        <img src="/images/program/this-copy.png" alt="«This copy»: la copia de AmbesaSQL® Pleamar, sus bases y lo que cambia de una edición a la siguiente" width="1280" height="860">
+    </figure>
+
+    <h3 id="live-activity">«Live activity»</h3>
+    <p>Una sesión propia escucha las dos bases y, con AmbesaSQL® Marea o mayor, también los datos de los eventos. El simulador hace pedidos enteros en un
+        solo <code>INSERT</code> y, de vez en cuando, marca una reseña y hace una venta grande, para que lleguen los tres avisos. Al elegir uno, lo que acaba
+        de pasar: el pedido con su cliente y sus líneas, la reseña, la existencia. Lo que escribe el simulador se queda en la copia; para tenerla como se
+        descargó, se restaura otra vez.</p>
+    <figure>
+        <img src="/images/program/live-activity.png" alt="«Live activity»: el simulador, los avisos según llegan y lo que hizo el último pedido" width="1280" height="860">
+    </figure>
+
+    <h3 id="a-few-reads">«A few reads»</h3>
+    <p>Las lecturas que recorren los pedidos se ejecutan a petición, con el tiempo que llevan y «Cancel»: la primera lectura de una tabla grande tarda más
+        en un proceso nuevo. Los demás ejemplos de la edición están en <code>sql/&lt;edición&gt;/queries/</code> del repositorio, y en la página de cada
+        edición de este sitio.</p>
+    <figure>
+        <img src="/images/program/a-few-reads.png" alt="«A few reads»: las ventas de cada mes, refrescadas y leídas, con sus filas" width="1280" height="860">
+    </figure>
+
+    <h3 id="jobs">«Jobs»</h3>
+    <p>Las tareas nunca se ejecutan a mano: la pantalla enseña cuándo se ejecuta cada una, su registro y lo que hará, con <code>EXPLAIN JOB</code>. En la
+        copia de AmbesaSQL® Remanso, «Place an order and wait for TakeStock» hace un pedido y enseña cómo baja su existencia cuando corre la tarea.</p>
+    <figure>
+        <img src="/images/program/jobs.png" alt="«Jobs»: las tareas de Store y Warehouse con su próxima ejecución, y EXPLAIN JOB de CloseDailySales" width="1280" height="860">
+    </figure>
+
+    <h3 id="events">«Events»</h3>
+    <p>Cada evento con el link que lo recibe, lo que espera a su lógica y lo que hace AmbesaSQL® Remanso en su lugar; los registros de las dos bases en una
+        sola lista. «Place an order and follow it» espera su reserva en <code>Warehouse</code>, y «Ship» lo devuelve a <code>Store</code> enviado, con su
+        encuesta.</p>
+    <figure>
+        <img src="/images/program/events.png" alt="«Events»: lo que envía cada base y quién lo recibe, con los registros" width="1280" height="860">
+    </figure>
+
+    <h3 id="row-expiry">«Row expiry»</h3>
+    <p>Las tablas con <code>TTL</code>, el archivo que recibe lo que caduca y las últimas pasadas de cada una con las filas que se llevaron.</p>
+    <figure>
+        <img src="/images/program/row-expiry.png" alt="«Row expiry»: las tablas con TTL y las pasadas de AccessLog" width="1280" height="860">
+    </figure>
+
+    <h3 id="encrypted-tables">«Encrypted tables»</h3>
+    <p>La contraseña de <code>Store</code> (<code>DrUalcman-Judo-Sample-2026</code>, en <a href="/es/import#passwords">todas las contraseñas</a>) se pregunta una vez, se comprueba con <code>ALTER DATABASE Store OPEN KEY @password</code> y se guarda solo en
+        memoria mientras el programa está abierto: cada sesión que la necesita la da como parámetro, y nunca aparece en el SQL que se enseña. Nada de lo que
+        se ejecuta solo lee estas tablas.</p>
+    <figure>
+        <img src="/images/program/encrypted-tables.png" alt="«Encrypted tables»: las cuatro tablas de Store y las nóminas más altas, leídas con la contraseña" width="1280" height="860">
+    </figure>
+
+    <h3 id="headquarters">«Headquarters»</h3>
+    <p>Solo con la copia de AmbesaSQL® Pleamar en AmbesaSQL® Server: el programa conecta al segundo servidor, restaura allí <code>Headquarters</code>, ejecuta
+        el <code>GRANT</code> de <code>Store.Server.sql</code> y crea otra vez los dos links con la dirección y el certificado reales del primer servidor,
+        preguntando antes de cada paso. Después inscribe a un atleta en <code>Store</code> y espera el resumen de su categoría en <code>Headquarters</code>.
+        Los dos servidores necesitan AmbesaSQL® Pleamar.</p>
+    <figure>
+        <img src="/images/program/headquarters.png" alt="«Headquarters» en un segundo servidor, con sus tablas y sus dos links CONNECTED" width="1280" height="860">
+    </figure>
+
+    <h2 id="good-to-know">Conviene saber</h2>
+    <ul>
+        <li>El programa nunca cambia la automatización de la copia: ni <code>DROP JOB</code> ni <code>ALTER JOB</code>. Las tareas de copias de seguridad
+            escriben en <code>C:\Backups\DrUalcman\</code>; en Linux y macOS esa ruta no es completa y la tarea falla, con su error en su registro.
+            «This copy» da el <code>DROP JOB</code> para copiar si se quieren quitar.</li>
+        <li>Contra AmbesaSQL® Server, una conexión cortada se enseña tal cual, y «Live activity» ofrece escuchar otra vez: el programa nunca vuelve a conectar
+            solo.</li>
+        <li>Cómo pasar sus tests está en el <code>README.md</code> del repositorio.</li>
+    </ul>
+</main>
+<p class="invented">DrUalcman Enterprises, sus clientes, clubes y productos son inventados; las ciudades y sus coordenadas son reales.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>Base de datos SQL para .NET: SQL estándar, resultados en JSON anidado y nada que configurar.</p>
+<form class="site-search" action="https://ambesasql.com/es/docs/buscar" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Buscar en todo AmbesaSQL®" placeholder="Buscar en AmbesaSQL®…"><button type="submit">Buscar</button></form></div>
+<div class="column"><h2 class="site-footer-title">Producto</h2>
+<ul><li><a href="/es/to/ambesasql/features">Ventajas</a></li><li><a href="/es/to/ambesasql/use-cases">Casos de uso</a></li><li><a href="/es/to/ambesasql/all-features">Todas las funciones</a></li><li><a href="/es/to/ambesasql/performance">Rendimiento</a></li><li><a href="/es/to/ambesasql/under-the-hood">Por dentro</a></li><li><a href="/es/to/demo">Demo en el navegador</a></li><li><a href="/es/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/es/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/es/to/docs/console">Consola ambesasql</a></li><li><a href="/es/to/docs/mcp">Servidor MCP</a></li><li><a href="/es/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/es/to/ambesasql/pricing">Ediciones y precios</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentación</h2>
+<ul><li><a href="/es/to/ambesasql/how-to-use">Cómo se usa</a></li><li><a href="/es/to/docs/recommendations">Recomendaciones</a></li><li><a href="/es/to/docs/developers">Desarrolladores</a></li><li><a href="/es/to/docs/drivers">Drivers</a></li><li><a href="/es/to/docs/examples">Ejemplos</a></li><li><a href="/es/to/docs/sql">Referencia de SQL</a></li><li><a href="/es/to/docs/own-syntax">Sintaxis propia</a></li><li><a href="/es/to/docs/ai-dialect-guide">Guía del dialecto para IA</a></li><li><a href="/es/to/docs/migration">Guías de migración</a></li><li><a href="/es/to/converter">Conversor de SQL</a></li><li><a href="/es/to/specifications">Especificaciones</a></li><li><a href="/es/to/docs/troubleshooting">Solución de problemas</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Empresa</h2>
+<ul><li><a href="/es/to/ambesasql/about">Quiénes somos</a></li><li><a href="/es/to/ambesasql/partners">Partners</a></li><li><a href="/es/to/ambesasql/support">Soporte</a></li><li><a href="/es/to/ambesasql/contact">Contacto</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Aviso legal</a></li><li><a href="/es/to/ambesasql/eula">EULA</a></li><li><a href="/es/to/ambesasql/privacy">Política de privacidad</a></li><li><a href="/es/to/ambesasql/cookies">Política de cookies</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. Todos los derechos reservados.</p><p>AmbesaSQL® es una marca registrada de Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

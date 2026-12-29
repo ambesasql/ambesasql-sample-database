@@ -1,0 +1,103 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="TextBlock.pageTitle">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#133687" />
+    </Style>
+    <Style Selector="TextBlock.sectionTitle">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,12,0,4" />
+    </Style>
+    <Style Selector="TextBlock.explanation">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Foreground" Value="#334155" />
+    </Style>
+    <Style Selector="TextBlock.failure">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Foreground" Value="#B91C1C" />
+    </Style>
+    <Style Selector="SelectableTextBlock.sql">
+        <Setter Property="FontFamily" Value="Cascadia Mono,Consolas,Menlo,DejaVu Sans Mono,monospace" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Border.sqlBox">
+        <Setter Property="Background" Value="#F1F5F9" />
+        <Setter Property="BorderBrush" Value="#CBD5E1" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="Margin" Value="0,4" />
+    </Style>
+    <Style Selector="Border.licenseBar">
+        <Setter Property="Background" Value="#133687" />
+        <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="Border.licenseBar StackPanel > TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.licenseBar Button">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="Foreground" Value="#133687" />
+        <Setter Property="BorderBrush" Value="White" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="12,0,0,0" />
+    </Style>
+    <Style Selector="Border.licenseBar Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#DBEAFE" />
+        <Setter Property="Foreground" Value="#133687" />
+        <Setter Property="BorderBrush" Value="White" />
+    </Style>
+    <Style Selector="Border.licenseBar Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#BFDBFE" />
+        <Setter Property="Foreground" Value="#0F172A" />
+        <Setter Property="BorderBrush" Value="White" />
+    </Style>
+    <Style Selector="Border.licenseBar StackPanel > TextBlock.licenseProblem">
+        <Setter Property="Foreground" Value="#FECACA" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.licenseBar TextBox.licenseStatement">
+        <Setter Property="FontFamily" Value="Cascadia Mono,Consolas,Menlo,DejaVu Sans Mono,monospace" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="Border.licenseBar Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#CBD5E1" />
+        <Setter Property="Foreground" Value="#334155" />
+        <Setter Property="BorderBrush" Value="#CBD5E1" />
+    </Style>
+    <Style Selector="TextBlock.copyHeadline">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#01898D" />
+    </Style>
+    <Style Selector="Border.lockedParts">
+        <Setter Property="Background" Value="#FFF7ED" />
+        <Setter Property="BorderBrush" Value="#FDBA74" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="10" />
+        <Setter Property="Margin" Value="0,4" />
+    </Style>
+    <Style Selector="Border.workCell">
+        <Setter Property="BorderBrush" Value="#E2E8F0" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Padding" Value="6,4" />
+    </Style>
+    <Style Selector="Border.workCell.thisEdition">
+        <Setter Property="Background" Value="#E0F2F1" />
+    </Style>
+    <Style Selector="Border.workCell.thisEdition TextBlock">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#133687" />
+    </Style>
+    <Style Selector="Button.accent">
+        <Setter Property="Background" Value="#01898D" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+</Styles>

@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DrUalcman.SampleDatabase.Showcase.Views.ConfirmationWindow"
+        Width="460" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Icon="avares://DrUalcman.SampleDatabase.Showcase/Assets/Showcase.ico"
+        Title="DrUalcman Judo Enterprises sample database · AmbesaSQL®">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock x:Name="QuestionText" Classes="sectionTitle" TextWrapping="Wrap" />
+        <TextBlock x:Name="WhatHappensText" Classes="explanation" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" Click="OnCancelClick" />
+            <Button x:Name="ConfirmButton" Classes="accent" Click="OnConfirmClick" />
+        </StackPanel>
+    </StackPanel>
+</Window>

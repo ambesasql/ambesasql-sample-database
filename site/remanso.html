@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AmbesaSQL® Remanso: DrUalcman Judo Enterprises sample database</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/remanso">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/remanso">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/remanso">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/remanso">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/"><img src="/images/showcase.svg" alt="" width="36" height="36">DrUalcman Judo Enterprises sample database</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/community">Community</a>
+            <a href="/remanso" aria-current="page">Remanso</a>
+            <a href="/marea">Marea</a>
+            <a href="/pleamar">Pleamar</a>
+            <a href="/downloads">Downloads</a>
+            <a href="/program">Program</a>
+            <a href="/import#passwords">Passwords</a>
+        </nav>
+        <a class="language" href="/es/remanso" hreflang="es">Español</a>
+    </div>
+</header>
+<main>
+    <h1>AmbesaSQL® Remanso: two databases and the jobs between them</h1>
+    <p class="lead">The shop and the warehouse go apart, as in a real company: <code>Store</code> and <code>Warehouse</code>. A query of one reads
+        the other with <code>database.table</code>, and scheduled jobs do every night, hour or quarter of an hour the work that AmbesaSQL® Community
+        does with triggers in its one database.</p>
+    <a class="trial" href="/to/ambesasql/trial/remanso">Ask for the trial of AmbesaSQL® Remanso: 180 days</a>
+
+    <h2 id="what-it-holds">What it holds</h2>
+    <table>
+        <thead><tr><th>Database</th><th>Tables</th><th>What it adds to AmbesaSQL® Community</th></tr></thead>
+        <tbody>
+        <tr><td><code>Store</code></td><td>40</td><td>The tables of the shop, and <code>MonthlyClosings</code>, closed by a job</td></tr>
+        <tr><td><code>Warehouse</code></td><td>8</td><td>The tables of the warehouse</td></tr>
+        </tbody>
+    </table>
+    <p>The schema is in <code>sql/community/</code> and then <code>sql/remanso/</code> of the repository: <code>Store.sql</code> before the data, and
+        <code>Store.Automation.sql</code> and <code>Warehouse.Automation.sql</code>, with the jobs, after it.</p>
+
+    <h2 id="the-jobs">The jobs</h2>
+    <table>
+        <thead><tr><th>Job</th><th>Database</th><th>When</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td><code>MonthlyClosing</code></td><td>Store</td><td>The 1st of each month, 01:00</td><td>The closing of the month before: sales and returns of Store, purchases and shipments of Warehouse</td></tr>
+        <tr><td><code>TakeStock</code></td><td>Store</td><td>Every 5 minutes</td><td>The units of the new orders, taken from the main warehouse of Warehouse</td></tr>
+        <tr><td><code>SyncItems</code></td><td>Store</td><td>Every 15 minutes</td><td>Each new variant of the catalogue becomes an item of Warehouse</td></tr>
+        <tr><td><code>SendSurveys</code></td><td>Store</td><td>Every hour</td><td>The survey of each order that Warehouse shipped</td></tr>
+        <tr><td><code>AnswerBackInStock</code></td><td>Store</td><td>Every hour</td><td>The alerts of the variants that are in stock again</td></tr>
+        <tr><td><code>CleanOldSessions</code></td><td>Store</td><td>Every night, 04:00</td><td>The sessions, carts and tournament reservations that are too old</td></tr>
+        <tr><td><code>MorningReplenishment</code></td><td>Warehouse</td><td>Every morning, 07:00</td><td>A purchase order for what went below its minimum in each warehouse</td></tr>
+        <tr><td><code>NightlyBackup</code></td><td>Both</td><td>Every night</td><td>An incremental copy, or a complete one if there is none yet</td></tr>
+        <tr><td><code>SundayFullBackup</code></td><td>Both</td><td>Every Sunday</td><td>A complete copy, from which the incremental ones of the week start</td></tr>
+        </tbody>
+    </table>
+    <p>In Community a trigger takes the units of a sale at once. A trigger only reaches its own database, so here the job <code>TakeStock</code> does it every five minutes, writing <code>Warehouse.Stock</code>.</p>
+
+    <h2 id="the-examples">The examples</h2>
+    <p>In <code>sql/remanso/queries/</code>:</p>
+    <table>
+        <thead><tr><th>File</th><th>What it shows</th></tr></thead>
+        <tbody>
+        <tr><td><code>01-database-dot-table.sql</code></td><td>From <code>Store</code>, what is below its minimum in the warehouses of <code>Warehouse</code></td></tr>
+        <tr><td><code>02-join-between-databases.sql</code></td><td>A <code>JOIN</code> of the orders of one database and the shipments of the other, by the order number</td></tr>
+        <tr><td><code>03-jobs.sql</code></td><td>Every job, with its schedule and its next run, in <code>INFORMATION_SCHEMA.JOBS</code></td></tr>
+        <tr><td><code>04-job-runs.sql</code></td><td>How each run went, in <code>INFORMATION_SCHEMA.JOB_RUNS</code></td></tr>
+        <tr><td><code>05-monthly-closings.sql</code></td><td>The closings of the last months</td></tr>
+        <tr><td><code>06-explain-job.sql</code></td><td><code>EXPLAIN JOB</code>: what a job would do, without running it</td></tr>
+        </tbody>
+    </table>
+    <pre><code>USE Store;
+SELECT w.Code AS WarehouseCode, i.Sku, i.Name, s.Quantity, s.MinimumQuantity
+FROM Warehouse.Stock s
+JOIN Warehouse.Items i ON s.StockItem = i.Id
+JOIN Warehouse.Warehouses w ON s.Warehouse = w.Id
+WHERE s.Quantity &lt; s.MinimumQuantity
+ORDER BY w.Code, i.Sku
+FETCH FIRST 20 ROWS ONLY;</code></pre>
+
+    <h2 id="walk-through-a-feature">Walk through a feature</h2>
+    <p><a href="/jobs">Jobs</a>, and those of AmbesaSQL® Community: <a href="/password">PASSWORD</a> · <a href="/triggers">Triggers</a> ·
+        <a href="/notifications">Notifications</a>. The SQL of the jobs is in the
+        <a href="/to/docs/sql">documentation of AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, its customers, clubs and products are invented; the cities and their coordinates are real.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>SQL database for .NET: standard SQL, nested JSON results and nothing to configure.</p>
+<form class="site-search" action="https://ambesasql.com/docs/search" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Search all of AmbesaSQL®" placeholder="Search AmbesaSQL®…"><button type="submit">Search</button></form></div>
+<div class="column"><h2 class="site-footer-title">Product</h2>
+<ul><li><a href="/to/ambesasql/features">Features</a></li><li><a href="/to/ambesasql/use-cases">Use cases</a></li><li><a href="/to/ambesasql/all-features">All features</a></li><li><a href="/to/ambesasql/performance">Performance</a></li><li><a href="/to/ambesasql/under-the-hood">Under the hood</a></li><li><a href="/to/demo">Demo in the browser</a></li><li><a href="/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/to/docs/console">ambesasql console</a></li><li><a href="/to/docs/mcp">MCP server</a></li><li><a href="/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/to/ambesasql/pricing">Editions and pricing</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentation</h2>
+<ul><li><a href="/to/ambesasql/how-to-use">How to use</a></li><li><a href="/to/docs/recommendations">Recommendations</a></li><li><a href="/to/docs/developers">Developers</a></li><li><a href="/to/docs/drivers">Drivers</a></li><li><a href="/to/docs/examples">Examples</a></li><li><a href="/to/docs/sql">SQL reference</a></li><li><a href="/to/docs/own-syntax">Own syntax</a></li><li><a href="/to/docs/ai-dialect-guide">Dialect guide for AI</a></li><li><a href="/to/docs/migration">Migration guides</a></li><li><a href="/to/converter">SQL converter</a></li><li><a href="/to/specifications">Specifications</a></li><li><a href="/to/docs/troubleshooting">Troubleshooting</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Company</h2>
+<ul><li><a href="/to/ambesasql/about">About us</a></li><li><a href="/to/ambesasql/partners">Partners</a></li><li><a href="/to/ambesasql/support">Support</a></li><li><a href="/to/ambesasql/contact">Contact</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Legal notice</a></li><li><a href="/to/ambesasql/eula">EULA</a></li><li><a href="/to/ambesasql/privacy">Privacy policy</a></li><li><a href="/to/ambesasql/cookies">Cookie policy</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. All rights reserved.</p><p>AmbesaSQL® is a registered trademark of Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

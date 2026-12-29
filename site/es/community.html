@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AmbesaSQL® Community: base de ejemplo DrUalcman Judo Enterprises</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/images/showcase.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sample.ambesasql.com/es/community">
+    <link rel="alternate" hreflang="en" href="https://sample.ambesasql.com/community">
+    <link rel="alternate" hreflang="es" href="https://sample.ambesasql.com/es/community">
+    <link rel="alternate" hreflang="x-default" href="https://sample.ambesasql.com/community">
+</head>
+<body>
+<header class="site">
+    <div class="bar">
+        <a class="brand" href="/es/"><img src="/images/showcase.svg" alt="" width="36" height="36">Base de ejemplo DrUalcman Judo Enterprises</a>
+        <nav>
+            <a href="/es/">Inicio</a>
+            <a href="/es/community" aria-current="page">Community</a>
+            <a href="/es/remanso">Remanso</a>
+            <a href="/es/marea">Marea</a>
+            <a href="/es/pleamar">Pleamar</a>
+            <a href="/es/downloads">Descargas</a>
+            <a href="/es/program">Programa</a>
+            <a href="/es/import#passwords">Contraseñas</a>
+        </nav>
+        <a class="language" href="/community" hreflang="en">English</a>
+    </div>
+</header>
+<main>
+    <h1>AmbesaSQL® Community: toda la empresa en una base</h1>
+    <p class="lead">Una base, <code>DrUalcman</code>, con las 47 tablas de la tienda y del almacén y 411.317 filas. Todo lo que AmbesaSQL® da gratis tiene
+        aquí datos con los que trabajar. No necesita licencia: se restaura y se usa.</p>
+
+    <h2 id="what-it-holds">Qué tiene</h2>
+    <table>
+        <tbody>
+        <tr><th>Base</th><td><code>DrUalcman</code>, <code>LOCALE 'es-ES' TIME ZONE 'Europe/Madrid'</code></td></tr>
+        <tr><th>Tablas</th><td>47 de las 60 que permite AmbesaSQL® Community: quedan 13 para quien la pruebe</td></tr>
+        <tr><th>Filas</th><td>411.317: 24.000 clientes, 50.000 pedidos con sus líneas, 25.000 peticiones en el registro de accesos, tres años de historia
+            hasta el 30 de noviembre de 2026</td></tr>
+        <tr><th>Tamaño</th><td>110,1 MB en disco; la copia, 133 MB</td></tr>
+        <tr><th>Esquema</th><td><code>sql/community/Store.sql</code> y <code>Warehouse.sql</code> (las tablas, antes de los datos) y los tres
+            <code>.Automation.sql</code> (los triggers, las vistas materializadas y el registro de cambios, después de los datos), en el repositorio</td></tr>
+        </tbody>
+    </table>
+    <p>Restaurar la copia tarda unos 11 minutos, porque tiene más de 400.000 archivos: ver <a href="/es/downloads">Descargas</a>.</p>
+
+    <h2 id="what-shows-each-feature">Qué enseña cada función</h2>
+    <p>Cada ejemplo es un archivo de <code>sql/community/queries/</code>: se ejecuta entero en la consola, o sentencia a sentencia. Los que escriben lo hacen
+        dentro de <code>BEGIN</code> ... <code>ROLLBACK</code>, para que la base de ejemplo quede como estaba.</p>
+    <table>
+        <thead><tr><th>Archivo</th><th>Qué enseña</th></tr></thead>
+        <tbody>
+        <tr><td><code>01-native-types.sql</code></td><td><code>NUMBER:d</code>, <code>TEXT</code>, <code>BOOLEAN</code> y <code>GUID</code></td></tr>
+        <tr><td><code>02-dates-with-a-mask.sql</code></td><td>Fechas y horas con máscara: <code>DATE:dd/MM/yyyy</code>, <code>TIME:HH:mm</code></td></tr>
+        <tr><td><code>03-time-zones.sql</code></td><td>La base en Europe/Madrid, y cada ciudad en su zona</td></tr>
+        <tr><td><code>04-password.sql</code></td><td><code>PASSWORD</code>: solo se guarda el hash PBKDF2, y <code>PASSWORD_MATCHES</code> lo comprueba</td></tr>
+        <tr><td><code>05-json-paths.sql</code></td><td>Columnas JSON leídas con una ruta</td></tr>
+        <tr><td><code>06-lists.sql</code></td><td>Columnas <code>TEXT ARRAY</code>: etiquetas y días de apertura</td></tr>
+        <tr><td><code>07-blob.sql</code></td><td>Las fotos de un producto, suyas, en base64</td></tr>
+        <tr><td><code>08-vector.sql</code></td><td><code>VECTOR:16</code> con un índice vectorial: los productos más parecidos a otro</td></tr>
+        <tr><td><code>09-geography.sql</code></td><td>Puntos, polígonos e índices espaciales: tiendas, clubes y zonas de reparto</td></tr>
+        <tr><td><code>10-relations.sql</code></td><td>Relaciones <code>ITEM</code> y <code>ARRAY</code>: un pedido con su cliente y sus líneas anidados, sin <code>JOIN</code></td></tr>
+        <tr><td><code>11-one-insert-per-document.sql</code></td><td>Un pedido con sus líneas en un solo <code>INSERT</code></td></tr>
+        <tr><td><code>12-check-constraints.sql</code></td><td><code>CHECK</code>, también sobre los hijos: un pedido necesita una línea</td></tr>
+        <tr><td><code>13-generated-columns.sql</code></td><td>Los totales de cada línea y de cada pedido, que mantiene el motor</td></tr>
+        <tr><td><code>14-sequences-and-identity.sql</code></td><td>Secuencias sin huecos y <code>AUTO_INCREMENT</code></td></tr>
+        <tr><td><code>15-default-values.sql</code></td><td>Valores por defecto: el número siguiente y un <code>GUID</code> nuevo</td></tr>
+        <tr><td><code>16-collations.sql</code></td><td><code>COLLATE es_ES</code>: la ñ detrás de la n</td></tr>
+        <tr><td><code>17-views.sql</code></td><td>Vistas</td></tr>
+        <tr><td><code>18-materialized-views.sql</code></td><td>Una vista materializada que se refresca a mano, y una <code>REFRESH IMMEDIATE</code></td></tr>
+        <tr><td><code>19-triggers.sql</code></td><td>Un trigger que deja el rastro de cada cambio de precio</td></tr>
+        <tr><td><code>20-notify-and-listen.sql</code></td><td><code>NOTIFY</code> y <code>LISTEN</code></td></tr>
+        <tr><td><code>21-functions-and-procedures.sql</code></td><td>Una función de tabla, dos funciones escalares y un procedimiento</td></tr>
+        <tr><td><code>22-indexes.sql</code></td><td>Índices por una relación con <code>INCLUDE</code>, parciales, por una expresión y por una ruta JSON</td></tr>
+        <tr><td><code>23-full-text.sql</code></td><td>Búsqueda de texto completo en español y en inglés</td></tr>
+        <tr><td><code>24-merge-and-on-conflict.sql</code></td><td><code>MERGE</code> y <code>ON CONFLICT</code></td></tr>
+        <tr><td><code>25-with-recursive.sql</code></td><td><code>WITH RECURSIVE</code>: el árbol del catálogo y la cadena de jefes</td></tr>
+        <tr><td><code>26-window-functions.sql</code></td><td>Funciones de ventana: puestos y numeración en el tiempo</td></tr>
+        <tr><td><code>27-join-lateral-unnest-distinct-on.sql</code></td><td><code>JOIN</code>, <code>LATERAL</code>, <code>UNNEST</code> y <code>DISTINCT ON</code></td></tr>
+        <tr><td><code>28-update-and-delete-with-join.sql</code></td><td><code>UPDATE</code> y <code>DELETE</code> con <code>JOIN</code></td></tr>
+        <tr><td><code>29-returning.sql</code></td><td><code>RETURNING</code></td></tr>
+        <tr><td><code>30-transactions.sql</code></td><td>Todo o nada: dos pedidos y un cambio de stock</td></tr>
+        <tr><td><code>31-change-tracking.sql</code></td><td>Qué cambió en el catálogo desde una versión</td></tr>
+        <tr><td><code>32-temporary-tables.sql</code></td><td>Una tabla temporal que solo ve la sesión</td></tr>
+        <tr><td><code>33-create-table-as.sql</code></td><td><code>CREATE TABLE ... AS</code></td></tr>
+        <tr><td><code>34-explain-analyze.sql</code></td><td><code>EXPLAIN</code> y <code>EXPLAIN ANALYZE</code></td></tr>
+        <tr><td><code>35-catalog-and-comments.sql</code></td><td><code>INFORMATION_SCHEMA</code> y los comentarios de las tablas</td></tr>
+        <tr><td><code>36-output-names.sql</code></td><td><code>NAMES</code>: un resultado en otra convención que camelCase</td></tr>
+        <tr><td><code>37-backup.sql</code></td><td><code>BACKUP DATABASE</code> a un zip</td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="two-of-them-with-what-they-return">Dos de ellos, con lo que devuelven</h2>
+    <h3 id="the-three-shops-nearest-to-the-centre-of-valencia">Las tres tiendas más cercanas al centro de Valencia</h3>
+    <pre><code>SELECT Name, ROUND(ST_Distance(Location, ST_Point(-0.3763, 39.4699)) / 1000) AS Km
+FROM Shops
+ORDER BY ST_Distance(Location, ST_Point(-0.3763, 39.4699))
+FETCH FIRST 3 ROWS ONLY;</code></pre>
+    <pre class="result"><code>[{"name":"DrUalcman Valencia Centro","km":2},
+ {"name":"DrUalcman Valencia Campanar","km":3},
+ {"name":"DrUalcman Alicante","km":125}]</code></pre>
+
+    <h3 id="an-order-with-its-customer-without-a-join">Un pedido con su cliente, sin JOIN</h3>
+    <pre><code>SELECT OrderNumber, Customer, Lines
+FROM Orders
+WHERE OrderNumber = 1043;</code></pre>
+    <pre class="result"><code>[{"orderNumber":1043,
+  "customer":{"id":6931,"firstName":"Nicolás","lastName":"Herrera","birthDate":"1991-03-24","belt":"black","dan":1,"weightKg":64.9,
+              "address":{"street":"Rue Cervantes, 156","city":{"name":"Toulon","timeZone":"Europe/Paris", ...}, ...}, ...},
+  "lines":[ ... ]}]</code></pre>
+    <p>La relación trae el cliente entero, con su dirección y su ciudad, anidado en el pedido.</p>
+
+    <h2 id="walk-through-a-feature">Recorre una función</h2>
+    <p><a href="/es/password">PASSWORD</a> · <a href="/es/triggers">Triggers</a> · <a href="/es/notifications">Avisos</a></p>
+    <p>El SQL de cada función está en la <a href="/es/to/docs/sql">documentación de AmbesaSQL®</a>.</p>
+</main>
+<p class="invented">DrUalcman Enterprises, sus clientes, clubes y productos son inventados; las ciudades y sus coordenadas son reales.</p>
+<footer class="site-footer"><div class="site-container"><div class="columns is-tablet">
+<div class="column is-one-quarter"><div class="site-brand site-footer-brand"><img src="/images/ambesasql-logo.svg" width="152" height="28" alt="AmbesaSQL"></div><p>Base de datos SQL para .NET: SQL estándar, resultados en JSON anidado y nada que configurar.</p>
+<form class="site-search" action="https://ambesasql.com/es/docs/buscar" method="get" role="search"><input type="search" name="q" required maxlength="100" aria-label="Buscar en todo AmbesaSQL®" placeholder="Buscar en AmbesaSQL®…"><button type="submit">Buscar</button></form></div>
+<div class="column"><h2 class="site-footer-title">Producto</h2>
+<ul><li><a href="/es/to/ambesasql/features">Ventajas</a></li><li><a href="/es/to/ambesasql/use-cases">Casos de uso</a></li><li><a href="/es/to/ambesasql/all-features">Todas las funciones</a></li><li><a href="/es/to/ambesasql/performance">Rendimiento</a></li><li><a href="/es/to/ambesasql/under-the-hood">Por dentro</a></li><li><a href="/es/to/demo">Demo en el navegador</a></li><li><a href="/es/to/docs/server">AmbesaSQL® Server</a></li><li><a href="/es/to/docs/client">AmbesaSQL® Client</a></li><li><a href="/es/to/docs/console">Consola ambesasql</a></li><li><a href="/es/to/docs/mcp">Servidor MCP</a></li><li><a href="/es/to/docs/portunus">AmbesaSQL® Portunus</a></li><li><a href="/es/to/ambesasql/pricing">Ediciones y precios</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Documentación</h2>
+<ul><li><a href="/es/to/ambesasql/how-to-use">Cómo se usa</a></li><li><a href="/es/to/docs/recommendations">Recomendaciones</a></li><li><a href="/es/to/docs/developers">Desarrolladores</a></li><li><a href="/es/to/docs/drivers">Drivers</a></li><li><a href="/es/to/docs/examples">Ejemplos</a></li><li><a href="/es/to/docs/sql">Referencia de SQL</a></li><li><a href="/es/to/docs/own-syntax">Sintaxis propia</a></li><li><a href="/es/to/docs/ai-dialect-guide">Guía del dialecto para IA</a></li><li><a href="/es/to/docs/migration">Guías de migración</a></li><li><a href="/es/to/converter">Conversor de SQL</a></li><li><a href="/es/to/specifications">Especificaciones</a></li><li><a href="/es/to/docs/troubleshooting">Solución de problemas</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Empresa</h2>
+<ul><li><a href="/es/to/ambesasql/about">Quiénes somos</a></li><li><a href="/es/to/ambesasql/partners">Partners</a></li><li><a href="/es/to/ambesasql/support">Soporte</a></li><li><a href="/es/to/ambesasql/contact">Contacto</a></li></ul></div>
+<div class="column"><h2 class="site-footer-title">Legal</h2>
+<ul><li><a href="/to/legal">Aviso legal</a></li><li><a href="/es/to/ambesasql/eula">EULA</a></li><li><a href="/es/to/ambesasql/privacy">Política de privacidad</a></li><li><a href="/es/to/ambesasql/cookies">Política de cookies</a></li></ul></div>
+</div>
+<div class="site-footer-rights"><p>© Sergi Ortiz Gómez. Todos los derechos reservados.</p><p>AmbesaSQL® es una marca registrada de Sergi Ortiz Gómez.</p></div>
+</div></footer>
+</body>
+</html>

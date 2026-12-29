@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="using:DrUalcman.SampleDatabase.Showcase.ViewModels"
+             xmlns:activity="using:DrUalcman.SampleDatabase.Showcase.Activity"
+             xmlns:statements="using:DrUalcman.SampleDatabase.Showcase.Statements"
+             xmlns:views="using:DrUalcman.SampleDatabase.Showcase.Views"
+             x:Class="DrUalcman.SampleDatabase.Showcase.Views.LiveActivityPageView"
+             x:DataType="viewModels:LiveActivityPageViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="8">
+            <TextBlock Classes="pageTitle" Text="Live activity" />
+            <TextBlock Classes="explanation" Text="{Binding ListeningText}" />
+            <Button Content="Listen again" Command="{Binding ListenAgainCommand}" IsVisible="{Binding CanListenAgain}" />
+            <ContentControl Content="{Binding StorePassword}">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate DataType="viewModels:StorePasswordViewModel">
+                        <views:StorePasswordView />
+                    </DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
+            <ItemsControl ItemsSource="{Binding ListenStatements}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="statements:ShownStatement">
+                        <StackPanel Spacing="0">
+                            <TextBlock Classes="explanation" Text="{Binding WhatItDoes}" />
+                            <views:SqlTextView Sql="{Binding Sql}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Classes="sectionTitle" Text="The simulator" />
+            <TextBlock Classes="explanation"
+                       Text="Whole orders in one INSERT, of customers and variants of this copy chosen by their key; now and then a flagged review and a big sale that leaves a stock below its minimum, so that the three notifications arrive. Every statement it runs is on the right." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <ComboBox ItemsSource="{Binding Paces}" SelectedItem="{Binding SelectedPace}" MinWidth="200">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate DataType="activity:SimulatorPace">
+                            <TextBlock Text="{Binding Label}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button Classes="accent" Content="Start" Command="{Binding StartSimulatorCommand}" IsEnabled="{Binding CanStartSimulator}" />
+                <Button Content="Stop" Command="{Binding StopSimulatorCommand}" IsEnabled="{Binding IsSimulating}" />
+            </StackPanel>
+            <TextBlock Classes="explanation" Text="{Binding SimulatorText}" />
+            <TextBlock Classes="explanation" Text="{Binding LowStockText}" />
+            <Border Classes="lockedParts">
+                <StackPanel Spacing="6">
+                    <TextBlock Classes="explanation" Text="{Binding WritesStayText}" />
+                    <Button Content="Restore the copy again..." Command="{Binding RestoreTheCopyAgainCommand}" />
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="340,*" Margin="0,8,0,0">
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="sectionTitle" Text="Notifications, newest first" />
+                    <ListBox ItemsSource="{Binding Notifications}" SelectedItem="{Binding SelectedNotification}" Height="360">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="activity:ReceivedNotification">
+                                <StackPanel Spacing="0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{Binding ReceivedAtText}" Opacity="0.7" />
+                                        <TextBlock Text="{Binding Database}" />
+                                        <TextBlock Text="{Binding KindText}" Opacity="0.7" />
+                                        <TextBlock Text="{Binding Channel}" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Payload}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4" Margin="16,0,0,0">
+                    <TextBlock Classes="sectionTitle" Text="What just happened" />
+                    <TextBlock Classes="explanation" Text="Choose a notification: what it speaks of, read by its key, as the engine gives it."
+                               IsVisible="{Binding !HasWhatJustHappened}" />
+                    <ContentControl Content="{Binding WhatJustHappened}" IsVisible="{Binding HasWhatJustHappened}">
+                        <ContentControl.ContentTemplate>
+                            <DataTemplate DataType="activity:WhatJustHappened">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Classes="copyHeadline" Text="{Binding Title}" />
+                                    <TextBlock Classes="explanation" Text="{Binding Explanation}" />
+                                    <Border Classes="sqlBox" IsVisible="{Binding HasEventData}">
+                                        <SelectableTextBlock Classes="sql" Text="{Binding EventData}" />
+                                    </Border>
+                                    <ItemsControl ItemsSource="{Binding Reads}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="activity:ReadAndItsRows">
+                                                <views:ReadAndItsRowsView />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ContentControl.ContentTemplate>
+                    </ContentControl>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
