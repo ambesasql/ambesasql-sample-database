@@ -1,6 +1,9 @@
+using System.Net;
+using System.Text.RegularExpressions;
+
 namespace DrUalcman.SampleDatabase.LocalSite.Tests;
 
-public sealed class PageShellTests(RunningSite site) : IClassFixture<RunningSite>
+public sealed partial class PageShellTests(RunningSite site) : IClassFixture<RunningSite>
 {
     private const string START = "<footer";
     private const string END = "</footer>";
@@ -31,6 +34,22 @@ public sealed class PageShellTests(RunningSite site) : IClassFixture<RunningSite
     }
 
     [Theory]
+    [InlineData("/", "footer-en.txt")]
+    [InlineData("/es/", "footer-es.txt")]
+    public async Task The_footer_has_every_group_and_every_link(string home, string expectedFile)
+    {
+        List<string> found = [];
+        foreach (Match match in TitleOrLink().Matches(await FooterOfAsync(home)))
+        {
+            string text = WebUtility.HtmlDecode(match.Groups["text"].Value);
+            string address = match.Groups["address"].Value;
+            found.Add(address.Length == 0 ? text : $"{text} > {await DestinationOfAsync(address)}");
+        }
+
+        Assert.Equal(await File.ReadAllLinesAsync(Path.Combine(AppContext.BaseDirectory, expectedFile)), found);
+    }
+
+    [Theory]
     [InlineData("/", "https://ambesasql.com/docs/search")]
     [InlineData("/es/", "https://ambesasql.com/es/docs/buscar")]
     public async Task The_footer_has_the_search_box_of_its_language_and_it_can_be_sent(string home, string search)
@@ -42,6 +61,15 @@ public sealed class PageShellTests(RunningSite site) : IClassFixture<RunningSite
     }
 
     private static string EnglishOf(string link) => link.StartsWith("/es/", StringComparison.Ordinal) ? link[3..] : link;
+
+    [GeneratedRegex("<(?:h2 class=\"site-footer-title\"|a href=\"(?<address>[^\"]*)\")>(?<text>[^<]*)</")]
+    private static partial Regex TitleOrLink();
+
+    private async Task<string> DestinationOfAsync(string address)
+    {
+        HttpResponseMessage response = await site.Client.GetAsync(address);
+        return response.Headers.Location?.OriginalString ?? SitePages.PUBLIC_ADDRESS + address;
+    }
 
     private async Task<string> FooterOfAsync(string path)
     {

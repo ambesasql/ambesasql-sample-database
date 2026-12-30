@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="footer-*.txt" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="Xunit" />
     <ProjectReference Include="..\..\src\DrUalcman.SampleDatabase.LocalSite\DrUalcman.SampleDatabase.LocalSite.csproj" />
   </ItemGroup>
