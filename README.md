@@ -79,6 +79,7 @@ the Spanish ones in `/es/`. It needs nothing from any other repository.
 | What | Where |
 |---|---|
 | The pages, one per language | `site/*.html` and `site/es/*.html` |
+| The only script: an English page opens in Spanish when the browser is in Spanish, unless the visitor comes from one of our sites, where the language is already chosen. It stores nothing | `site/js/language.js`; each English page says its Spanish one in `data-spanish` |
 | The header and the footer, the same in every page | In the home page of each language, `site/index.html` and `site/es/index.html`; the argument `shell` copies them to the others, and gives each heading its anchor, the same in both languages |
 | The addresses of the other sites, the headers and the 404 page | `site/staticwebapp.config.json`; the pages link to `/to/ambesasql/...`, `/to/docs/...` and the like. Azure limits this file to 20 KB |
 | Every page in Markdown, one file per language, at `/ai/pages-en.md` and `/ai/pages-es.md`. The search of ambesasql.com and the MCP server read them | Not in the repository: the publication writes them from the pages of `sitemap.xml`, with the argument `markdown <folder of the site>` of the program below |

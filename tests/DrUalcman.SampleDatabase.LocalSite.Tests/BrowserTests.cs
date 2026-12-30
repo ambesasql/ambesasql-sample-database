@@ -12,7 +12,7 @@ public sealed class BrowserTests(RunningSite site) : IClassFixture<RunningSite>
     {
         using IPlaywright playwright = await Playwright.CreateAsync();
         await using IBrowser edge = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Channel = "msedge", Headless = true });
-        IPage page = await edge.NewPageAsync();
+        IPage page = await edge.NewPageAsync(new BrowserNewPageOptions { Locale = "en-US" });
         await page.SetViewportSizeAsync(width, 900);
         List<string> problems = [];
         page.Console += (_, message) =>
@@ -43,7 +43,7 @@ public sealed class BrowserTests(RunningSite site) : IClassFixture<RunningSite>
     {
         using IPlaywright playwright = await Playwright.CreateAsync();
         await using IBrowser edge = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Channel = "msedge", Headless = true });
-        IPage page = await edge.NewPageAsync();
+        IPage page = await edge.NewPageAsync(new BrowserNewPageOptions { Locale = "en-US" });
         await page.GotoAsync(site.Address + path);
         ILocator card = page.Locator($".card:has(h3 a[href='{target}'])");
         LocatorBoundingBoxResult box = (await card.BoundingBoxAsync())!;
