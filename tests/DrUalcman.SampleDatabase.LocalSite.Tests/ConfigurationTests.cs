@@ -24,14 +24,16 @@ public sealed partial class ConfigurationTests(RunningSite site) : IClassFixture
         Assert.StartsWith("default-src 'none'; script-src 'self'; ", response.Headers.GetValues("Content-Security-Policy").Single());
     }
 
-    /// <summary>Until the launch the site is published without announcing it: remove this test with the header on that day.</summary>
-    [Fact]
-    public async Task Search_engines_are_told_not_to_index_it_and_can_read_that()
+    [Theory]
+    [MemberData(nameof(Pages))]
+    public async Task Search_engines_can_index_every_page(string page)
     {
-        HttpResponseMessage page = await site.Client.GetAsync("/downloads");
+        HttpResponseMessage response = await site.Client.GetAsync(page);
+        string html = await response.Content.ReadAsStringAsync();
         string robots = await site.Client.GetStringAsync("/robots.txt");
 
-        Assert.Equal("noindex", page.Headers.GetValues("X-Robots-Tag").Single());
+        Assert.False(response.Headers.Contains("X-Robots-Tag"));
+        Assert.DoesNotContain("noindex", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Disallow", robots);
     }
 

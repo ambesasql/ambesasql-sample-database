@@ -86,6 +86,8 @@
     { "route": "/es/to/docs/sql", "redirect": "https://docs.ambesasql.com/es/sql", "statusCode": 302 },
     { "route": "/to/docs/troubleshooting", "redirect": "https://docs.ambesasql.com/server/troubleshooting", "statusCode": 302 },
     { "route": "/es/to/docs/troubleshooting", "redirect": "https://docs.ambesasql.com/es/servidor/solucion-de-problemas", "statusCode": 302 },
+    { "route": "/to/docs/security", "redirect": "https://docs.ambesasql.com/security", "statusCode": 302 },
+    { "route": "/es/to/docs/security", "redirect": "https://docs.ambesasql.com/es/seguridad", "statusCode": 302 },
     { "route": "/staticwebapp.config.json", "statusCode": 404 },
     { "route": "/fonts/*", "headers": { "Cache-Control": "public, max-age=604800" } }
   ],
@@ -96,8 +98,7 @@
     "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action https://ambesasql.com; frame-ancestors 'none'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Cache-Control": "public, max-age=3600",
-    "X-Robots-Tag": "noindex"
+    "Cache-Control": "public, max-age=3600"
   },
   "mimeTypes": {
     ".md": "text/markdown",

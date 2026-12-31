@@ -6,7 +6,7 @@ The source of this repository is visible, not free: you may read it, not use it.
 
 ## 1. What this license covers
 
-The source code, scripts, tests and documentation of this repository (the "Code"). The compiled software built from it (the NuGet packages, the `ambesasql` console and any other binary that Sergi Ortiz Gómez distributes) is not covered by this license, but by the End User License Agreement in [EULA.txt](EULA.txt), also at <https://ambesasql.com/eula>.
+The source code, scripts, tests and documentation of this repository (the "Code"). The compiled software built from it (the NuGet packages, the `ambesasql` console and any other binary that Sergi Ortiz Gómez distributes) is not covered by this license, but by the End User License Agreement in [EULA.txt](EULA.txt).
 
 ## 2. What you may do
 
