@@ -183,6 +183,44 @@ header.site .brand img { display: block; border-radius: 8px; }
 
 .not-found { min-height: 50vh; }
 
+.site-help {
+    margin: 0 auto;
+    max-width: 1100px;
+    padding: 0 1.25rem 2rem;
+}
+
+.support-help {
+    align-items: center;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    justify-content: space-between;
+    padding: 1.5rem;
+}
+
+.support-help > div:first-child { flex: 1 1 320px; }
+
+.support-help p { margin: 0; }
+
+.support-help-title { border: 0; font-size: 1.15rem; margin: 0 0 0.3rem; padding: 0; }
+
+.support-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.support-buttons a {
+    background: var(--paper);
+    border: 1px solid var(--brand-blue);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    text-decoration: none;
+}
+
+.support-buttons a.is-primary { background: var(--brand-blue); color: #ffffff; }
+
 /* The footer, the same in every AmbesaSQL site. */
 
 @font-face {
