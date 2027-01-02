@@ -30,7 +30,9 @@ public abstract class LicensedSmallBuildFixture(SampleEdition edition, string li
             string outputFolder = Path.Combine(Path.GetTempPath(), "DrUalcman.SampleDatabase.Tests", Guid.NewGuid().ToString("N"));
             Options = new GeneratorOptions(edition, licenseFile, SampleScale.Small, repositoryFolder, outputFolder);
             EngineServices = EngineHost.Start();
-            Reports = await new SampleDatabaseBuilder(EngineServices, TextWriter.Null).BuildAsync(Options);
+            Reports = FinishedCopies.AreTested
+                ? FinishedCopies.ReportsFor(edition)
+                : await new SampleDatabaseBuilder(EngineServices, TextWriter.Null).BuildAsync(Options);
             IsBuilt = true;
         }
     }

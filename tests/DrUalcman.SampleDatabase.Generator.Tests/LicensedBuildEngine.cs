@@ -55,8 +55,7 @@ public sealed class LicensedBuildEngine(LicensedSmallBuildFixture build)
     {
         foreach (DatabaseBuildReport report in build.Reports)
         {
-            IReadOnlyList<SqlStatementResult> restoreResults = await ExecuteWithoutDatabaseAsync(
-                $"CLOSE DATABASE {report.DatabaseName}; DROP DATABASE {report.DatabaseName}; RESTORE DATABASE {report.DatabaseName} FROM '{report.BackupFile}'");
+            IReadOnlyList<SqlStatementResult> restoreResults = await ExecuteWithoutDatabaseAsync(FinishedCopies.RestoreScriptOf(report));
             Assert.All(restoreResults, result => Assert.True(result.Succeeded, result.Message));
             Assert.All(restoreResults, result => Assert.DoesNotContain("Warning:", result.Message, StringComparison.Ordinal));
         }

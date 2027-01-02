@@ -5,8 +5,9 @@
 
 .DESCRIPTION
     Community is always built; each paid edition is built only when its license is given. With -SkipBuild nothing is built: the manifest and
-    the pages are written from the copies already in artifacts/downloads. A full build takes about one hour for each edition, and
-    the four of them about 4 hours and 40 minutes, with the antivirus off.
+    the pages are written from the copies already in artifacts/downloads. Either way, the copies are restored first and every example query
+    runs on them (the paid ones, with their license), and nothing is written if one fails. A full build takes about one hour for each
+    edition, and the four of them about 4 hours and 40 minutes, with the antivirus off.
 
 .EXAMPLE
     ./build-downloads.ps1 -RemansoLicense C:\Licenses\remanso.ambesalic -MareaLicense C:\Licenses\marea.ambesalic -PleamarLicense C:\Licenses\pleamar.ambesalic
@@ -57,6 +58,24 @@ function Invoke-EditionBuild([System.Collections.Specialized.OrderedDictionary] 
     & dotnet @generatorArguments
     if ($LASTEXITCODE -ne 0) {
         throw "The build of $($edition.Name) failed with exit code $LASTEXITCODE"
+    }
+}
+
+# Restores the finished copies and runs every example query on them, also the ones that write, before their SHA-256 reach the pages: a copy
+# built before a change of the engine or of the scripts may be restored and read, and still reject every write.
+function Test-FinishedCopies {
+    $env:DRUALCMAN_DOWNLOADS_FOLDER = $downloadsFolder
+    $env:DRUALCMAN_REMANSO_LICENSE = $RemansoLicense
+    $env:DRUALCMAN_MAREA_LICENSE = $MareaLicense
+    $env:DRUALCMAN_PLEAMAR_LICENSE = $PleamarLicense
+    try {
+        & dotnet test (Join-Path $repositoryFolder 'tests/DrUalcman.SampleDatabase.Generator.Tests') -c Release --filter 'FullyQualifiedName~EveryExampleQueryGivesItsResult'
+        if ($LASTEXITCODE -ne 0) {
+            throw "The example queries failed on the finished copies: exit code $LASTEXITCODE"
+        }
+    }
+    finally {
+        Remove-Item Env:DRUALCMAN_DOWNLOADS_FOLDER, Env:DRUALCMAN_REMANSO_LICENSE, Env:DRUALCMAN_MAREA_LICENSE, Env:DRUALCMAN_PLEAMAR_LICENSE -ErrorAction SilentlyContinue
     }
 }
 
@@ -188,6 +207,7 @@ if (-not $SkipBuild) {
     }
 }
 
+Test-FinishedCopies
 $downloadEntries = @(Get-DownloadEntries)
 $manifestFile = Join-Path $downloadsFolder 'manifest.json'
 New-Item -ItemType Directory -Force -Path $downloadsFolder | Out-Null

@@ -24,7 +24,9 @@ public sealed class CommunitySmallBuildFixture : IAsyncLifetime
         string outputFolder = Path.Combine(Path.GetTempPath(), "DrUalcman.SampleDatabase.Tests", Guid.NewGuid().ToString("N"));
         Options = new GeneratorOptions(SampleEdition.Community, null, SampleScale.Small, repositoryFolder, outputFolder);
         EngineServices = EngineHost.Start();
-        Reports = await new SampleDatabaseBuilder(EngineServices, TextWriter.Null).BuildAsync(Options);
+        Reports = FinishedCopies.AreTested
+            ? FinishedCopies.ReportsFor(SampleEdition.Community)
+            : await new SampleDatabaseBuilder(EngineServices, TextWriter.Null).BuildAsync(Options);
     }
 
     public async Task DisposeAsync()

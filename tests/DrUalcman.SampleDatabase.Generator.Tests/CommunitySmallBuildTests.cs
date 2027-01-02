@@ -143,8 +143,7 @@ public sealed class CommunitySmallBuildTests(CommunitySmallBuildFixture build) :
         string backupFolderOfTheTest = Path.Combine(build.Options.OutputFolder, "example-backups");
         Directory.CreateDirectory(backupFolderOfTheTest);
 
-        IReadOnlyList<SqlStatementResult> restoreResults = await ExecuteWithoutDatabaseAsync(
-            $"CLOSE DATABASE {DATABASE_NAME}; DROP DATABASE {DATABASE_NAME}; RESTORE DATABASE {DATABASE_NAME} FROM '{report.BackupFile}'");
+        IReadOnlyList<SqlStatementResult> restoreResults = await ExecuteWithoutDatabaseAsync(FinishedCopies.RestoreScriptOf(report));
         Assert.All(restoreResults, result => Assert.True(result.Succeeded, result.Message));
 
         string[] exampleQueryFiles = Directory.GetFiles(Path.Combine(build.Options.SqlFolder, "community", "queries"), "*.sql")

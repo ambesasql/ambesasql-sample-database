@@ -137,6 +137,14 @@ dotnet test tests/DrUalcman.SampleDatabase.Generator.Tests
 The tests of a paid edition run only when its license is in `DRUALCMAN_REMANSO_LICENSE`, `DRUALCMAN_MAREA_LICENSE` or `DRUALCMAN_PLEAMAR_LICENSE`
 (the path of the `.ambesalic` file); without it they are skipped.
 
+With `DRUALCMAN_DOWNLOADS_FOLDER`, the folder of the finished copies (`artifacts/downloads`), nothing is built: the same test restores those
+copies and runs every example query on them, also the ones that write. `build-downloads.ps1` does it before it writes the SHA-256, also with
+`-SkipBuild`:
+
+```
+dotnet test tests/DrUalcman.SampleDatabase.Generator.Tests --filter "FullyQualifiedName~EveryExampleQueryGivesItsResult"
+```
+
 The tests of the sample program build the same `small` copies and drive the program with `Avalonia.Headless`, with the engine inside on disk and in
 memory, checking that no statement gives a warning and that Avalonia writes none:
 
