@@ -151,6 +151,9 @@ function Write-DownloadsPage([string] $language, $entries) {
     [void]$page.AppendLine("<html lang=""$language"">")
     [void]$page.AppendLine('<head>')
     [void]$page.AppendLine('    <meta charset="utf-8">')
+    if ($language -eq 'en') {
+        [void]$page.AppendLine('    <script src="/js/language.js" data-spanish="/es/downloads"></script>')
+    }
     [void]$page.AppendLine('    <meta name="viewport" content="width=device-width, initial-scale=1">')
     [void]$page.AppendLine("    <title>$($text.Title)</title>")
     [void]$page.AppendLine('</head>')
